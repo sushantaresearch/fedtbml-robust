@@ -1,5 +1,5 @@
 """
-flower_gnn.py — PRODUCTION SCAFFOLD (not executed by the demo).
+flower_gnn.py - PRODUCTION SCAFFOLD (not executed by the demo).
 
 This is the stack you graduate to once the logic in fed_core.py is validated:
   - Flower (flwr) for the real federated orchestration / simulation,
@@ -18,8 +18,8 @@ Tested against flwr ~1.x and torch-geometric ~2.x. Install:
 
 NOTE: graph construction (how tabular declarations become a graph) is the one
 real design choice. The default below links declarations that share an importer,
-exporter, or HS6 — an entity-linkage graph — then does node classification.
-Swap in your production schema where marked TODO.
+exporter, or HS6 - an entity-linkage graph - then does node classification.
+Swap in your production schema where marked (prod).
 """
 from __future__ import annotations
 from collections import OrderedDict
@@ -44,7 +44,7 @@ def build_entity_graph(df, feature_cols=None) -> Data:
     reusing the validated entity-linkage builder in synth_trade (edges connect
     declarations sharing an importer or exporter).
 
-    TODO(prod): replace synth_trade.generate_relational with your real declarations
+    (prod): replace synth_trade.generate_relational with your real declarations
     and beneficial-owner / consignor / port edges.
     """
     X, edge_index, y = st.build_graph(df)

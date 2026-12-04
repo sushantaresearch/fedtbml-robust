@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-export_data.py — materialize the canonical FedTBML-Robust synthetic datasets.
+export_data.py - materialize the canonical FedTBML-Robust synthetic datasets.
 
 Why this exists: the generator seeds numpy.random.default_rng (PCG64), which numpy
 does NOT guarantee to be bit-stable across versions (only the legacy Mersenne Twister

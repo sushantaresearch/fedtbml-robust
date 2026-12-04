@@ -1,0 +1,11 @@
+fedgnn seed 0
+fedgnn seed 1
+fedgnn seed 2
+fedgnn seed 3
+fedgnn seed 4
+fedgnn seed 5
+fedgnn seed 6
+fedgnn seed 7
+fedgnn seed 8
+fedgnn seed 9
+FEDGNN DONE

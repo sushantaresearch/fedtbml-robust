@@ -1,0 +1,50 @@
+frontier seed 0
+frontier seed 1
+frontier seed 2
+frontier seed 3
+frontier seed 4
+frontier seed 5
+frontier seed 6
+frontier seed 7
+frontier seed 8
+frontier seed 9
+krumf seed 0
+krumf seed 1
+krumf seed 2
+krumf seed 3
+krumf seed 4
+krumf seed 5
+krumf seed 6
+krumf seed 7
+krumf seed 8
+krumf seed 9
+targeted seed 0
+targeted seed 1
+targeted seed 2
+targeted seed 3
+targeted seed 4
+targeted seed 5
+targeted seed 6
+targeted seed 7
+targeted seed 8
+targeted seed 9
+baselines seed 0
+baselines seed 1
+baselines seed 2
+baselines seed 3
+baselines seed 4
+baselines seed 5
+baselines seed 6
+baselines seed 7
+baselines seed 8
+baselines seed 9
+prev 1.0 het 0.3 done
+prev 1.0 het 1.0 done
+prev 1.0 het 1.8 done
+prev 0.5 het 0.3 done
+prev 0.5 het 1.0 done
+prev 0.5 het 1.8 done
+prev 0.25 het 0.3 done
+prev 0.25 het 1.0 done
+prev 0.25 het 1.8 done
+ALL DONE

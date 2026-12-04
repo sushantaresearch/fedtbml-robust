@@ -1,8 +1,8 @@
 """
-dp_accountant.py — (epsilon, delta) accounting for the DP-SGD used in fed_core.py.
+dp_accountant.py - (epsilon, delta) accounting for the DP-SGD used in fed_core.py.
 
 Uses Google's `dp-accounting` (the engine behind TF-Privacy) to compute the
-privacy budget of the Poisson-subsampled Gaussian mechanism — i.e. real DP-SGD,
+privacy budget of the Poisson-subsampled Gaussian mechanism - i.e. real DP-SGD,
 INCLUDING privacy amplification by subsampling, which the closed-form
 Dwork-Roth bound (epsilon <= sqrt(2 ln(1.25/delta))/sigma) ignores.
 
@@ -14,7 +14,7 @@ Maps onto fed_core's local_train(dp={'clip': C, 'noise_mult': sigma}):
 Privacy unit: this computes an EXAMPLE-LEVEL (record-level) DP guarantee for each
 client's local training. Per-example gradients are clipped and the Gaussian
 mechanism is applied under Poisson subsampling, composed over that client's own
-steps — i.e. the guarantee protects individual records within a client's local
+steps - i.e. the guarantee protects individual records within a client's local
 dataset, which is the example-level guarantee reported in the paper. (Client-level
 / user-level DP, or DP combined with secure aggregation, would be a different and
 generally stronger unit of privacy; that is a deployment option, not what is
@@ -45,7 +45,7 @@ def compute_epsilon(noise_multiplier: float, sample_rate: float,
 def steps_from_config(n_local: int, batch_size: int, local_epochs: int,
                       rounds: int) -> tuple[int, float]:
     """Translate a fed_core run into (total_steps, sample_rate)."""
-    steps_per_epoch = max(1, n_local // batch_size)
+    steps_per_epoch = max(1, -(-n_local // batch_size))  # ceil: matches fed_core's Poisson sampler
     total_steps = steps_per_epoch * local_epochs * rounds
     sample_rate = batch_size / n_local
     return total_steps, sample_rate
@@ -76,5 +76,5 @@ if __name__ == "__main__":
     print("DP-SGD budget for the fed_core default configuration\n")
     budget_table(q, steps, a.delta)
     print("\n(For comparison, the non-subsampled Dwork-Roth bound at sigma=1, "
-          "delta=1e-5 is epsilon ~ 4.84 per single query — subsampling + tight "
+          "delta=1e-5 is epsilon ~ 4.84 per single query - subsampling + tight "
           "accounting is dramatically cheaper.)")

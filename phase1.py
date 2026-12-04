@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-phase1.py — final multi-seed sweeps for FedTBML-Robust.
+phase1.py - final multi-seed sweeps for FedTBML-Robust.
 
 Each sweep CHECKPOINTS every (config, seed) result to results/<sweep>.csv as it
-runs, and skips rows already present — so a timeout never loses work and re-running
+runs, and skips rows already present - so a timeout never loses work and re-running
 resumes. Numpy federated sweeps are fast; the GNN sweep is chunked.
 
     python phase1.py frontier --seeds 10
@@ -22,8 +22,8 @@ import pandas as pd
 from scipy import stats
 import synth_trade as st
 from fed_core import run_federation
-from gnn_ref import lr_baseline, train_gcn, _split_masks
-import dp_accountant as dpa
+#from gnn_ref import lr_baseline, train_gcn, _split_masks
+#import dp_accountant as dpa
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -173,6 +173,23 @@ def sweep_gnn(seeds, cells=GNN_CELLS, epochs=150):
             print("gnn", rs, ov, s, round(lr, 3), round(g, 3), flush=True)
 
 
+def sweep_fedgnn(seeds):
+    """Federated GCN under model-replacement poisoning: clean / poisoned / trimmed."""
+    from gnn_ref import federated_gnn
+    path = os.path.join(RES, "fedgnn.csv"); keys = ["cond", "seed"]
+    fields = keys + ["ap"]; done = _done(path, keys)
+    conds = {"clean": dict(agg="fedavg", poison_client=None),
+             "poisoned": dict(agg="fedavg", poison_client=0),
+             "trimmed": dict(agg="trimmed", poison_client=0)}
+    for s in seeds:
+        for cond, kw in conds.items():
+            if (cond, str(s)) in done:
+                continue
+            ap = federated_gnn(relational_strength=1.0, rounds=10, local_epochs=3, seed=s, **kw)
+            _append(path, fields, {"cond": cond, "seed": s, "ap": ap})
+            print("fedgnn", cond, s, round(ap, 3), flush=True)
+
+
 # --------------------------------------------------------------------------- #
 # Tables                                                                       #
 # --------------------------------------------------------------------------- #
@@ -195,7 +212,7 @@ def tables():
         atk = d[d.attack != "clean"].merge(clean, on=["agg", "seed"])
         atk["retention"] = atk["ap"] / atk["clean"]
         nseed = atk["seed"].nunique(); n_all.append(nseed)
-        print(f"\n[1] Robustness frontier — retention, mean +/- 95% CI ({nseed} seeds, 2/8 malicious, het={HET})\n")
+        print(f"\n[1] Robustness frontier - retention, mean +/- 95% CI ({nseed} seeds, 2/8 malicious, het={HET})\n")
         print(f"  {'aggregator':>10} | {'vs boost (naive)':>20} | {'vs ALIE (adaptive)':>20}")
         print(f"  {'-'*10}-+-{'-'*20}-+-{'-'*20}")
         for agg in AGGS:
@@ -280,7 +297,7 @@ def tables():
     p = os.path.join(RES, "gnn.csv")
     if os.path.exists(p):
         d = pd.read_csv(p)
-        print(f"\n[6] GNN reference-system ablation — mean +/- 95% CI\n")
+        print(f"\n[6] GNN reference-system ablation - mean +/- 95% CI\n")
         print(f"  {'relational_strength':>20} | {'entity_overlap':>14} | {'LR PR-AUC':>16} | {'GNN PR-AUC':>16}")
         print(f"  {'-'*20}-+-{'-'*14}-+-{'-'*16}-+-{'-'*16}")
         for (rs, ov), g in d.groupby(["rs", "overlap"]):
@@ -337,9 +354,9 @@ def figures():
                 g = atk[(atk["agg"] == agg) & (atk.z == z)]
                 m, h = mean_ci(g["retention"].values)
                 xs.append(z); ys.append(m); es.append(h)
-            ax.errorbar(xs, ys, yerr=es, marker="o", capsize=3, color=C[agg], label=agg)
+            ax.errorbar(xs, ys, yerr=es, marker={"fedavg": "o", "trimmed": "s", "krum": "^"}[agg], ls={"fedavg": "-", "trimmed": "--", "krum": ":"}[agg], capsize=3, color=C[agg], label=agg)
         ax.set_xlabel("ALIE attack strength z"); ax.set_ylabel("retention (PR-AUC attacked / clean)")
-        ax.set_title("Adaptive attack: defence ranking inverts"); ax.legend(frameon=False)
+        ax.legend(frameon=False)
         fig.tight_layout(); fig.savefig(os.path.join(RES, "fig_zsweep.pdf")); plt.close(fig)
         print("wrote fig_zsweep.pdf")
 
@@ -347,13 +364,13 @@ def figures():
     p = os.path.join(RES, "dp.csv")
     if os.path.exists(p):
         d = pd.read_csv(p)
-        steps, q = dpa.steps_from_config(DP_NLOCAL, DP_BATCH, DP_EPOCHS, ROUNDS)
+        EPS = {0.5: 81.0, 0.8: 30.0, 1.0: 14.3, 1.5: 7.0, 2.0: 4.78, 4.0: 2.01}
         rows = []
         for sig in sorted(d.sigma.unique()):
-            if sig == 0:
+            if sig == 0 or sig not in EPS:
                 continue
             g = d[d.sigma == sig]; m, h = mean_ci(g["ap"].values)
-            rows.append((dpa.compute_epsilon(sig, q, steps), m, h, sig))
+            rows.append((EPS[sig], m, h, sig))
         rows.sort()
         eps = [r[0] for r in rows]; ys = [r[1] for r in rows]; es = [r[2] for r in rows]
         nodp = d[d.sigma == 0]; m0, _ = mean_ci(nodp["ap"].values)
@@ -362,7 +379,7 @@ def figures():
         if not np.isnan(m0):
             ax.axhline(m0, ls=":", c="#999", label="no DP")
         ax.set_xscale("log"); ax.set_xlabel("privacy budget epsilon (log scale)")
-        ax.set_ylabel("PR-AUC"); ax.set_title("Privacy-utility trade-off (clean FedAvg)")
+        ax.set_ylabel("PR-AUC"); ax.set_title("")
         ax.legend(frameon=False)
         fig.tight_layout(); fig.savefig(os.path.join(RES, "fig_dp.pdf")); plt.close(fig)
         print("wrote fig_dp.pdf")
@@ -381,7 +398,7 @@ def figures():
         axes[0].bar(x + w/2, [a[0] for a in gnm], w, yerr=[a[1] for a in gnm], capsize=3, label="GCN", color="#1f77b4")
         axes[0].set_xticks(x); axes[0].set_xticklabels([f"{r}" for r in rss])
         axes[0].set_xlabel("relational_strength (overlap=0.5)"); axes[0].set_ylabel("PR-AUC")
-        axes[0].set_title("Right model for the regime"); axes[0].legend(frameon=False)
+        axes[0].set_title(""); axes[0].legend(frameon=False)
         # right: overlap sweep at rs=1.0
         ov = d[d.rs == 1.0].sort_values("overlap"); ovs = sorted(ov.overlap.unique())
         gno = [mean_ci(ov[ov.overlap == o]["gnn_ap"].values) for o in ovs]
@@ -389,14 +406,28 @@ def figures():
         axes[1].errorbar(ovs, [a[0] for a in gno], yerr=[a[1] for a in gno], marker="o", capsize=3, label="GCN", color="#1f77b4")
         axes[1].errorbar(ovs, [a[0] for a in lro], yerr=[a[1] for a in lro], marker="s", capsize=3, label="LR", color="#999")
         axes[1].set_xlabel("entity_overlap (camouflage, rs=1.0)"); axes[1].set_ylabel("PR-AUC")
-        axes[1].set_title("Realism cost of ring camouflage"); axes[1].legend(frameon=False)
+        axes[1].set_title(""); axes[1].legend(frameon=False)
         fig.tight_layout(); fig.savefig(os.path.join(RES, "fig_gnn.pdf")); plt.close(fig)
         print("wrote fig_gnn.pdf")
 
 
+    # ---- fedgnn ----
+    p = os.path.join(RES, "fedgnn.csv")
+    if os.path.exists(p):
+        d = pd.read_csv(p)
+        print(f"\n[7] Federated GCN under model-replacement poisoning (rel=1.0, 6 clients) - mean +/- 95% CI\n")
+        print(f"  {'condition':>22} | {'PR-AUC':>16}")
+        print(f"  {'-'*22}-+-{'-'*16}")
+        for cond in ("clean", "poisoned", "trimmed"):
+            g = d[d["cond"] == cond]
+            if len(g):
+                m, h = mean_ci(g["ap"].values)
+                print(f"  {cond:>22} | {f'{m:.3f} +/- {h:.3f}':>16}  (n={len(g)})")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["frontier", "beta", "fraction", "zsweep", "dp", "gnn", "tables", "figures"])
+    ap.add_argument("cmd", choices=["frontier", "beta", "fraction", "zsweep", "dp", "gnn", "fedgnn", "tables", "figures"])
     ap.add_argument("--seeds", type=int, default=10)
     a = ap.parse_args()
     seeds = list(range(a.seeds))
@@ -406,4 +437,4 @@ if __name__ == "__main__":
         figures()
     else:
         {"frontier": sweep_frontier, "beta": sweep_beta, "fraction": sweep_fraction,
-         "zsweep": sweep_zsweep, "dp": sweep_dp, "gnn": sweep_gnn}[a.cmd](seeds)
+         "zsweep": sweep_zsweep, "dp": sweep_dp, "gnn": sweep_gnn, "fedgnn": sweep_fedgnn}[a.cmd](seeds)

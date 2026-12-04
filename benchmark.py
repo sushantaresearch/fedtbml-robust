@@ -1,5 +1,5 @@
 """
-benchmark.py — the FedTBML-Robust benchmark (the paper's core artifact).
+benchmark.py - the FedTBML-Robust benchmark (the paper's core artifact).
 
 A standardized stress grid for robust federated TBML detection. Each cell fixes:
     heterogeneity  (non-IID severity)  x  attack  x  malicious_fraction
@@ -10,12 +10,10 @@ and reports detection PR-AUC plus the headline benchmark metric:
 
 Retention isolates *robustness*: 1.0 means the defence fully neutralised the
 launderer-controlled node; near 0 means the federation was subverted. The
-leaderboard ranks aggregators by WORST-CASE retention across attacks — the
+leaderboard ranks aggregators by WORST-CASE retention across attacks - the
 quantity a regulator actually cares about.
 
-This is what converts the method into the benchmark the special issue asks for
-("principled benchmarking and evaluation frameworks reflecting heterogeneous,
-non-ideal, and failure-prone environments").
+This is what converts the method into a benchmark.
 
 Run:
     python benchmark.py --quick      # small grid, ~1 min, for validation

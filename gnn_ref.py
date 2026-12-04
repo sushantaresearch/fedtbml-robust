@@ -1,19 +1,19 @@
 """
-gnn_ref.py — GNN reference system for the FedTBML benchmark.
+gnn_ref.py - GNN reference system for the FedTBML benchmark.
 
 A 2-layer Graph Convolutional Network (message passing over the entity-linkage
 graph) as the benchmark's *reference system*, with logistic regression as the
-floor. No PyTorch-Geometric needed — message passing is the normalised dense
+floor. No PyTorch-Geometric needed - message passing is the normalised dense
 adjacency product Â X W (fine at benchmark scale; flower_gnn.py is the PyG +
 Flower production version).
 
 The headline experiment is the ABLATION over relational_strength:
   - When laundering is individually anomalous (rs=0), LR and GNN both do well.
-  - When laundering is purely relational — mild per-declaration anomaly hidden in
-    honest noise, but concentrated in dense entity rings (rs=1) — LR collapses to
+  - When laundering is purely relational - mild per-declaration anomaly hidden in
+    honest noise, but concentrated in dense entity rings (rs=1) - LR collapses to
     near the prevalence floor while the GNN still detects it.
 That gap is the evidence that the graph reference system is necessary, not
-decorative — and it justifies the entity-graph framing of the paper.
+decorative - and it justifies the entity-graph framing of the paper.
 
 A second demo federates the GNN (FedAvg over per-client GNN weights, with an
 optional poisoned client) so the reference system plugs into the robustness story.
@@ -124,7 +124,7 @@ def overlap_sweep(seed: int = 0):
         print(f"  {ov:>14.1f} | {y.mean():>10.4f} | {lr:>10.3f} | {gnn:>10.3f} | {gnn - lr:>+9.3f}")
     print("\n  Reading: as legitimate entities are shared into rings (overlap -> 1),")
     print("  the ring stops being a separable island and GNN detection falls toward")
-    print("  a realistic ceiling — while still beating the tabular floor.")
+    print("  a realistic ceiling - while still beating the tabular floor.")
 
 
 # --------------------------------------------------------------------------- #

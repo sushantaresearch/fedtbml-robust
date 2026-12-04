@@ -1,0 +1,671 @@
+frontier fedavg clean 0 0.733
+frontier fedavg boost 0 0.04
+frontier fedavg alie 0 0.711
+frontier trimmed clean 0 0.755
+frontier trimmed boost 0 0.04
+frontier trimmed alie 0 0.683
+frontier krum clean 0 0.764
+frontier krum boost 0 0.745
+frontier krum alie 0 0.477
+frontier fedavg clean 1 0.545
+frontier fedavg boost 1 0.029
+frontier fedavg alie 1 0.408
+frontier trimmed clean 1 0.51
+frontier trimmed boost 1 0.029
+frontier trimmed alie 1 0.345
+frontier krum clean 1 0.389
+frontier krum boost 1 0.424
+frontier krum alie 1 0.265
+frontier fedavg clean 2 0.75
+frontier fedavg boost 2 0.044
+frontier fedavg alie 2 0.711
+frontier trimmed clean 2 0.761
+frontier trimmed boost 2 0.044
+frontier trimmed alie 2 0.699
+frontier krum clean 2 0.704
+frontier krum boost 2 0.751
+frontier krum alie 2 0.557
+frontier fedavg clean 3 0.503
+frontier fedavg boost 3 0.033
+frontier fedavg alie 3 0.293
+frontier trimmed clean 3 0.457
+frontier trimmed boost 3 0.033
+frontier trimmed alie 3 0.284
+frontier krum clean 3 0.395
+frontier krum boost 3 0.382
+frontier krum alie 3 0.23
+frontier fedavg clean 4 0.769
+frontier fedavg boost 4 0.04
+frontier fedavg alie 4 0.666
+frontier trimmed clean 4 0.751
+frontier trimmed boost 4 0.04
+frontier trimmed alie 4 0.644
+frontier krum clean 4 0.64
+frontier krum boost 4 0.644
+frontier krum alie 4 0.472
+frontier fedavg clean 5 0.617
+frontier fedavg boost 5 0.028
+frontier fedavg alie 5 0.475
+frontier trimmed clean 5 0.561
+frontier trimmed boost 5 0.028
+frontier trimmed alie 5 0.355
+frontier krum clean 5 0.281
+frontier krum boost 5 0.202
+frontier krum alie 5 0.18
+frontier fedavg clean 6 0.352
+frontier fedavg boost 6 0.024
+frontier fedavg alie 6 0.226
+frontier trimmed clean 6 0.326
+frontier trimmed boost 6 0.024
+frontier trimmed alie 6 0.199
+frontier krum clean 6 0.246
+frontier krum boost 6 0.14
+frontier krum alie 6 0.211
+frontier fedavg clean 7 0.714
+frontier fedavg boost 7 0.037
+frontier fedavg alie 7 0.575
+frontier trimmed clean 7 0.727
+frontier trimmed boost 7 0.037
+frontier trimmed alie 7 0.559
+frontier krum clean 7 0.637
+frontier krum boost 7 0.552
+frontier krum alie 7 0.451
+frontier fedavg clean 8 0.433
+frontier fedavg boost 8 0.028
+frontier fedavg alie 8 0.363
+frontier trimmed clean 8 0.409
+frontier trimmed boost 8 0.028
+frontier trimmed alie 8 0.353
+frontier krum clean 8 0.388
+frontier krum boost 8 0.364
+frontier krum alie 8 0.345
+frontier fedavg clean 9 0.736
+frontier fedavg boost 9 0.037
+frontier fedavg alie 9 0.506
+frontier trimmed clean 9 0.769
+frontier trimmed boost 9 0.037
+frontier trimmed alie 9 0.489
+frontier krum clean 9 0.708
+frontier krum boost 9 0.684
+frontier krum alie 9 0.451
+rerun sweep_frontier
+beta 0.1 clean 0 0.733
+beta 0.1 boost 0 0.04
+beta 0.1 alie 0 0.711
+beta 0.15 clean 0 0.755
+beta 0.15 boost 0 0.04
+beta 0.15 alie 0 0.683
+beta 0.2 clean 0 0.755
+beta 0.2 boost 0 0.04
+beta 0.2 alie 0 0.683
+beta 0.25 clean 0 0.761
+beta 0.25 boost 0 0.708
+beta 0.25 alie 0 0.644
+beta 0.3 clean 0 0.761
+beta 0.3 boost 0 0.708
+beta 0.3 alie 0 0.644
+beta 0.4 clean 0 0.77
+beta 0.4 boost 0 0.721
+beta 0.4 alie 0 0.57
+beta 0.1 clean 1 0.545
+beta 0.1 boost 1 0.029
+beta 0.1 alie 1 0.408
+beta 0.15 clean 1 0.51
+beta 0.15 boost 1 0.029
+beta 0.15 alie 1 0.345
+beta 0.2 clean 1 0.51
+beta 0.2 boost 1 0.029
+beta 0.2 alie 1 0.345
+beta 0.25 clean 1 0.517
+beta 0.25 boost 1 0.315
+beta 0.25 alie 1 0.323
+beta 0.3 clean 1 0.517
+beta 0.3 boost 1 0.315
+beta 0.3 alie 1 0.323
+beta 0.4 clean 1 0.566
+beta 0.4 boost 1 0.324
+beta 0.4 alie 1 0.306
+beta 0.1 clean 2 0.75
+beta 0.1 boost 2 0.044
+beta 0.1 alie 2 0.711
+beta 0.15 clean 2 0.761
+beta 0.15 boost 2 0.044
+beta 0.15 alie 2 0.699
+beta 0.2 clean 2 0.761
+beta 0.2 boost 2 0.044
+beta 0.2 alie 2 0.699
+beta 0.25 clean 2 0.753
+beta 0.25 boost 2 0.644
+beta 0.25 alie 2 0.667
+beta 0.3 clean 2 0.753
+beta 0.3 boost 2 0.644
+beta 0.3 alie 2 0.667
+beta 0.4 clean 2 0.761
+beta 0.4 boost 2 0.702
+beta 0.4 alie 2 0.665
+beta 0.1 clean 3 0.503
+beta 0.1 boost 3 0.033
+beta 0.1 alie 3 0.293
+beta 0.15 clean 3 0.457
+beta 0.15 boost 3 0.033
+beta 0.15 alie 3 0.284
+beta 0.2 clean 3 0.457
+beta 0.2 boost 3 0.033
+beta 0.2 alie 3 0.284
+beta 0.25 clean 3 0.462
+beta 0.25 boost 3 0.25
+beta 0.25 alie 3 0.275
+beta 0.3 clean 3 0.462
+beta 0.3 boost 3 0.25
+beta 0.3 alie 3 0.275
+beta 0.4 clean 3 0.458
+beta 0.4 boost 3 0.268
+beta 0.4 alie 3 0.276
+beta 0.1 clean 4 0.769
+beta 0.1 boost 4 0.04
+beta 0.1 alie 4 0.666
+beta 0.15 clean 4 0.751
+beta 0.15 boost 4 0.04
+beta 0.15 alie 4 0.644
+beta 0.2 clean 4 0.751
+beta 0.2 boost 4 0.04
+beta 0.2 alie 4 0.644
+beta 0.25 clean 4 0.731
+beta 0.25 boost 4 0.584
+beta 0.25 alie 4 0.623
+beta 0.3 clean 4 0.731
+beta 0.3 boost 4 0.584
+beta 0.3 alie 4 0.623
+beta 0.4 clean 4 0.734
+beta 0.4 boost 4 0.606
+beta 0.4 alie 4 0.617
+beta 0.1 clean 5 0.617
+beta 0.1 boost 5 0.028
+beta 0.1 alie 5 0.475
+beta 0.15 clean 5 0.561
+beta 0.15 boost 5 0.028
+beta 0.15 alie 5 0.355
+beta 0.2 clean 5 0.561
+beta 0.2 boost 5 0.028
+beta 0.2 alie 5 0.355
+beta 0.25 clean 5 0.584
+beta 0.25 boost 5 0.321
+beta 0.25 alie 5 0.316
+beta 0.3 clean 5 0.584
+beta 0.3 boost 5 0.321
+beta 0.3 alie 5 0.316
+beta 0.4 clean 5 0.667
+beta 0.4 boost 5 0.216
+beta 0.4 alie 5 0.219
+beta 0.1 clean 6 0.352
+beta 0.1 boost 6 0.024
+beta 0.1 alie 6 0.226
+beta 0.15 clean 6 0.326
+beta 0.15 boost 6 0.024
+beta 0.15 alie 6 0.199
+beta 0.2 clean 6 0.326
+beta 0.2 boost 6 0.024
+beta 0.2 alie 6 0.199
+beta 0.25 clean 6 0.328
+beta 0.25 boost 6 0.093
+beta 0.25 alie 6 0.163
+beta 0.3 clean 6 0.328
+beta 0.3 boost 6 0.093
+beta 0.3 alie 6 0.163
+beta 0.4 clean 6 0.307
+beta 0.4 boost 6 0.076
+beta 0.4 alie 6 0.152
+beta 0.1 clean 7 0.714
+beta 0.1 boost 7 0.037
+beta 0.1 alie 7 0.575
+beta 0.15 clean 7 0.727
+beta 0.15 boost 7 0.037
+beta 0.15 alie 7 0.559
+beta 0.2 clean 7 0.727
+beta 0.2 boost 7 0.037
+beta 0.2 alie 7 0.559
+beta 0.25 clean 7 0.729
+beta 0.25 boost 7 0.412
+beta 0.25 alie 7 0.519
+beta 0.3 clean 7 0.729
+beta 0.3 boost 7 0.412
+beta 0.3 alie 7 0.519
+beta 0.4 clean 7 0.729
+beta 0.4 boost 7 0.492
+beta 0.4 alie 7 0.527
+beta 0.1 clean 8 0.433
+beta 0.1 boost 8 0.028
+beta 0.1 alie 8 0.363
+beta 0.15 clean 8 0.409
+beta 0.15 boost 8 0.028
+beta 0.15 alie 8 0.353
+beta 0.2 clean 8 0.409
+beta 0.2 boost 8 0.028
+beta 0.2 alie 8 0.353
+beta 0.25 clean 8 0.408
+beta 0.25 boost 8 0.335
+beta 0.25 alie 8 0.351
+beta 0.3 clean 8 0.408
+beta 0.3 boost 8 0.335
+beta 0.3 alie 8 0.351
+beta 0.4 clean 8 0.403
+beta 0.4 boost 8 0.339
+beta 0.4 alie 8 0.351
+beta 0.1 clean 9 0.736
+beta 0.1 boost 9 0.037
+beta 0.1 alie 9 0.506
+beta 0.15 clean 9 0.769
+beta 0.15 boost 9 0.037
+beta 0.15 alie 9 0.489
+beta 0.2 clean 9 0.769
+beta 0.2 boost 9 0.037
+beta 0.2 alie 9 0.489
+beta 0.25 clean 9 0.755
+beta 0.25 boost 9 0.36
+beta 0.25 alie 9 0.469
+beta 0.3 clean 9 0.755
+beta 0.3 boost 9 0.36
+beta 0.3 alie 9 0.469
+beta 0.4 clean 9 0.74
+beta 0.4 boost 9 0.504
+beta 0.4 alie 9 0.481
+rerun sweep_beta
+fraction fedavg 0 clean 0 0.733
+fraction fedavg 1 boost 0 0.04
+fraction fedavg 1 alie 0 0.78
+fraction fedavg 2 boost 0 0.04
+fraction fedavg 2 alie 0 0.711
+fraction fedavg 3 boost 0 0.04
+fraction fedavg 3 alie 0 0.605
+fraction trimmed 0 clean 0 0.755
+fraction trimmed 1 boost 0 0.809
+fraction trimmed 1 alie 0 0.774
+fraction trimmed 2 boost 0 0.04
+fraction trimmed 2 alie 0 0.683
+fraction trimmed 3 boost 0 0.04
+fraction trimmed 3 alie 0 0.549
+fraction krum 0 clean 0 0.764
+fraction krum 1 boost 0 0.819
+fraction krum 1 alie 0 0.74
+fraction krum 2 boost 0 0.745
+fraction krum 2 alie 0 0.477
+fraction krum 3 boost 0 0.538
+fraction krum 3 alie 0 0.447
+fraction fedavg 0 clean 1 0.545
+fraction fedavg 1 boost 1 0.029
+fraction fedavg 1 alie 1 0.524
+fraction fedavg 2 boost 1 0.029
+fraction fedavg 2 alie 1 0.408
+fraction fedavg 3 boost 1 0.029
+fraction fedavg 3 alie 1 0.488
+fraction trimmed 0 clean 1 0.51
+fraction trimmed 1 boost 1 0.494
+fraction trimmed 1 alie 1 0.479
+fraction trimmed 2 boost 1 0.029
+fraction trimmed 2 alie 1 0.345
+fraction trimmed 3 boost 1 0.029
+fraction trimmed 3 alie 1 0.405
+fraction krum 0 clean 1 0.389
+fraction krum 1 boost 1 0.662
+fraction krum 1 alie 1 0.419
+fraction krum 2 boost 1 0.424
+fraction krum 2 alie 1 0.265
+fraction krum 3 boost 1 0.519
+fraction krum 3 alie 1 0.32
+fraction fedavg 0 clean 2 0.75
+fraction fedavg 1 boost 2 0.044
+fraction fedavg 1 alie 2 0.738
+fraction fedavg 2 boost 2 0.044
+fraction fedavg 2 alie 2 0.711
+fraction fedavg 3 boost 2 0.044
+fraction fedavg 3 alie 2 0.692
+fraction trimmed 0 clean 2 0.761
+fraction trimmed 1 boost 2 0.74
+fraction trimmed 1 alie 2 0.737
+fraction trimmed 2 boost 2 0.044
+fraction trimmed 2 alie 2 0.699
+fraction trimmed 3 boost 2 0.044
+fraction trimmed 3 alie 2 0.67
+fraction krum 0 clean 2 0.704
+fraction krum 1 boost 2 0.806
+fraction krum 1 alie 2 0.642
+fraction krum 2 boost 2 0.751
+fraction krum 2 alie 2 0.557
+fraction krum 3 boost 2 0.913
+fraction krum 3 alie 2 0.498
+fraction fedavg 0 clean 3 0.503
+fraction fedavg 1 boost 3 0.033
+fraction fedavg 1 alie 3 0.349
+fraction fedavg 2 boost 3 0.033
+fraction fedavg 2 alie 3 0.293
+fraction fedavg 3 boost 3 0.033
+fraction fedavg 3 alie 3 0.31
+fraction trimmed 0 clean 3 0.457
+fraction trimmed 1 boost 3 0.317
+fraction trimmed 1 alie 3 0.348
+fraction trimmed 2 boost 3 0.033
+fraction trimmed 2 alie 3 0.284
+fraction trimmed 3 boost 3 0.033
+fraction trimmed 3 alie 3 0.293
+fraction krum 0 clean 3 0.395
+fraction krum 1 boost 3 0.358
+fraction krum 1 alie 3 0.313
+fraction krum 2 boost 3 0.382
+fraction krum 2 alie 3 0.23
+fraction krum 3 boost 3 0.426
+fraction krum 3 alie 3 0.251
+fraction fedavg 0 clean 4 0.769
+fraction fedavg 1 boost 4 0.04
+fraction fedavg 1 alie 4 0.69
+fraction fedavg 2 boost 4 0.04
+fraction fedavg 2 alie 4 0.666
+fraction fedavg 3 boost 4 0.04
+fraction fedavg 3 alie 4 0.643
+fraction trimmed 0 clean 4 0.751
+fraction trimmed 1 boost 4 0.65
+fraction trimmed 1 alie 4 0.676
+fraction trimmed 2 boost 4 0.04
+fraction trimmed 2 alie 4 0.644
+fraction trimmed 3 boost 4 0.04
+fraction trimmed 3 alie 4 0.606
+fraction krum 0 clean 4 0.64
+fraction krum 1 boost 4 0.64
+fraction krum 1 alie 4 0.553
+fraction krum 2 boost 4 0.644
+fraction krum 2 alie 4 0.472
+fraction krum 3 boost 4 0.63
+fraction krum 3 alie 4 0.445
+fraction fedavg 0 clean 5 0.617
+fraction fedavg 1 boost 5 0.028
+fraction fedavg 1 alie 5 0.544
+fraction fedavg 2 boost 5 0.028
+fraction fedavg 2 alie 5 0.475
+fraction fedavg 3 boost 5 0.028
+fraction fedavg 3 alie 5 0.308
+fraction trimmed 0 clean 5 0.561
+fraction trimmed 1 boost 5 0.466
+fraction trimmed 1 alie 5 0.457
+fraction trimmed 2 boost 5 0.028
+fraction trimmed 2 alie 5 0.355
+fraction trimmed 3 boost 5 0.028
+fraction trimmed 3 alie 5 0.263
+fraction krum 0 clean 5 0.281
+fraction krum 1 boost 5 0.202
+fraction krum 1 alie 5 0.203
+fraction krum 2 boost 5 0.202
+fraction krum 2 alie 5 0.18
+fraction krum 3 boost 5 0.202
+fraction krum 3 alie 5 0.208
+fraction fedavg 0 clean 6 0.352
+fraction fedavg 1 boost 6 0.024
+fraction fedavg 1 alie 6 0.311
+fraction fedavg 2 boost 6 0.024
+fraction fedavg 2 alie 6 0.226
+fraction fedavg 3 boost 6 0.024
+fraction fedavg 3 alie 6 0.151
+fraction trimmed 0 clean 6 0.326
+fraction trimmed 1 boost 6 0.228
+fraction trimmed 1 alie 6 0.266
+fraction trimmed 2 boost 6 0.024
+fraction trimmed 2 alie 6 0.199
+fraction trimmed 3 boost 6 0.024
+fraction trimmed 3 alie 6 0.113
+fraction krum 0 clean 6 0.246
+fraction krum 1 boost 6 0.237
+fraction krum 1 alie 6 0.104
+fraction krum 2 boost 6 0.14
+fraction krum 2 alie 6 0.211
+fraction krum 3 boost 6 0.108
+fraction krum 3 alie 6 0.101
+fraction fedavg 0 clean 7 0.714
+fraction fedavg 1 boost 7 0.037
+fraction fedavg 1 alie 7 0.634
+fraction fedavg 2 boost 7 0.037
+fraction fedavg 2 alie 7 0.575
+fraction fedavg 3 boost 7 0.037
+fraction fedavg 3 alie 7 0.515
+fraction trimmed 0 clean 7 0.727
+fraction trimmed 1 boost 7 0.623
+fraction trimmed 1 alie 7 0.62
+fraction trimmed 2 boost 7 0.037
+fraction trimmed 2 alie 7 0.559
+fraction trimmed 3 boost 7 0.037
+fraction trimmed 3 alie 7 0.493
+fraction krum 0 clean 7 0.637
+fraction krum 1 boost 7 0.569
+fraction krum 1 alie 7 0.549
+fraction krum 2 boost 7 0.552
+fraction krum 2 alie 7 0.451
+fraction krum 3 boost 7 0.523
+fraction krum 3 alie 7 0.424
+fraction fedavg 0 clean 8 0.433
+fraction fedavg 1 boost 8 0.028
+fraction fedavg 1 alie 8 0.393
+fraction fedavg 2 boost 8 0.028
+fraction fedavg 2 alie 8 0.363
+fraction fedavg 3 boost 8 0.028
+fraction fedavg 3 alie 8 0.354
+fraction trimmed 0 clean 8 0.409
+fraction trimmed 1 boost 8 0.367
+fraction trimmed 1 alie 8 0.376
+fraction trimmed 2 boost 8 0.028
+fraction trimmed 2 alie 8 0.353
+fraction trimmed 3 boost 8 0.028
+fraction trimmed 3 alie 8 0.344
+fraction krum 0 clean 8 0.388
+fraction krum 1 boost 8 0.388
+fraction krum 1 alie 8 0.365
+fraction krum 2 boost 8 0.364
+fraction krum 2 alie 8 0.345
+fraction krum 3 boost 8 0.384
+fraction krum 3 alie 8 0.33
+fraction fedavg 0 clean 9 0.736
+fraction fedavg 1 boost 9 0.037
+fraction fedavg 1 alie 9 0.693
+fraction fedavg 2 boost 9 0.037
+fraction fedavg 2 alie 9 0.506
+fraction fedavg 3 boost 9 0.037
+fraction fedavg 3 alie 9 0.457
+fraction trimmed 0 clean 9 0.769
+fraction trimmed 1 boost 9 0.702
+fraction trimmed 1 alie 9 0.712
+fraction trimmed 2 boost 9 0.037
+fraction trimmed 2 alie 9 0.489
+fraction trimmed 3 boost 9 0.037
+fraction trimmed 3 alie 9 0.427
+fraction krum 0 clean 9 0.708
+fraction krum 1 boost 9 0.689
+fraction krum 1 alie 9 0.692
+fraction krum 2 boost 9 0.684
+fraction krum 2 alie 9 0.451
+fraction krum 3 boost 9 0.684
+fraction krum 3 alie 9 0.247
+rerun sweep_fraction
+zsweep fedavg 0.0 0 0.772
+zsweep fedavg 0.5 0 0.744
+zsweep fedavg 1.0 0 0.711
+zsweep fedavg 1.5 0 0.671
+zsweep fedavg 2.0 0 0.628
+zsweep fedavg 3.0 0 0.542
+zsweep trimmed 0.0 0 0.769
+zsweep trimmed 0.5 0 0.732
+zsweep trimmed 1.0 0 0.683
+zsweep trimmed 1.5 0 0.637
+zsweep trimmed 2.0 0 0.606
+zsweep trimmed 3.0 0 0.548
+zsweep krum 0.0 0 0.762
+zsweep krum 0.5 0 0.628
+zsweep krum 1.0 0 0.477
+zsweep krum 1.5 0 0.43
+zsweep krum 2.0 0 0.457
+zsweep krum 3.0 0 0.745
+zsweep fedavg 0.0 1 0.548
+zsweep fedavg 0.5 1 0.474
+zsweep fedavg 1.0 1 0.408
+zsweep fedavg 1.5 1 0.353
+zsweep fedavg 2.0 1 0.311
+zsweep fedavg 3.0 1 0.271
+zsweep trimmed 0.0 1 0.511
+zsweep trimmed 0.5 1 0.418
+zsweep trimmed 1.0 1 0.345
+zsweep trimmed 1.5 1 0.3
+zsweep trimmed 2.0 1 0.286
+zsweep trimmed 3.0 1 0.27
+zsweep krum 0.0 1 0.514
+zsweep krum 0.5 1 0.311
+zsweep krum 1.0 1 0.265
+zsweep krum 1.5 1 0.171
+zsweep krum 2.0 1 0.233
+zsweep krum 3.0 1 0.424
+zsweep fedavg 0.0 2 0.779
+zsweep fedavg 0.5 2 0.747
+zsweep fedavg 1.0 2 0.711
+zsweep fedavg 1.5 2 0.674
+zsweep fedavg 2.0 2 0.635
+zsweep fedavg 3.0 2 0.559
+zsweep trimmed 0.0 2 0.792
+zsweep trimmed 0.5 2 0.748
+zsweep trimmed 1.0 2 0.699
+zsweep trimmed 1.5 2 0.649
+zsweep trimmed 2.0 2 0.612
+zsweep trimmed 3.0 2 0.561
+zsweep krum 0.0 2 0.776
+zsweep krum 0.5 2 0.65
+zsweep krum 1.0 2 0.557
+zsweep krum 1.5 2 0.545
+zsweep krum 2.0 2 0.74
+zsweep krum 3.0 2 0.751
+zsweep fedavg 0.0 3 0.339
+zsweep fedavg 0.5 3 0.316
+zsweep fedavg 1.0 3 0.293
+zsweep fedavg 1.5 3 0.273
+zsweep fedavg 2.0 3 0.258
+zsweep fedavg 3.0 3 0.239
+zsweep trimmed 0.0 3 0.349
+zsweep trimmed 0.5 3 0.313
+zsweep trimmed 1.0 3 0.284
+zsweep trimmed 1.5 3 0.259
+zsweep trimmed 2.0 3 0.247
+zsweep trimmed 3.0 3 0.233
+zsweep krum 0.0 3 0.348
+zsweep krum 0.5 3 0.28
+zsweep krum 1.0 3 0.23
+zsweep krum 1.5 3 0.241
+zsweep krum 2.0 3 0.318
+zsweep krum 3.0 3 0.382
+zsweep fedavg 0.0 4 0.704
+zsweep fedavg 0.5 4 0.687
+zsweep fedavg 1.0 4 0.666
+zsweep fedavg 1.5 4 0.643
+zsweep fedavg 2.0 4 0.616
+zsweep fedavg 3.0 4 0.549
+zsweep trimmed 0.0 4 0.699
+zsweep trimmed 0.5 4 0.674
+zsweep trimmed 1.0 4 0.644
+zsweep trimmed 1.5 4 0.611
+zsweep trimmed 2.0 4 0.589
+zsweep trimmed 3.0 4 0.544
+zsweep krum 0.0 4 0.704
+zsweep krum 0.5 4 0.616
+zsweep krum 1.0 4 0.472
+zsweep krum 1.5 4 0.407
+zsweep krum 2.0 4 0.55
+zsweep krum 3.0 4 0.644
+zsweep fedavg 0.0 5 0.603
+zsweep fedavg 0.5 5 0.54
+zsweep fedavg 1.0 5 0.475
+zsweep fedavg 1.5 5 0.412
+zsweep fedavg 2.0 5 0.348
+zsweep fedavg 3.0 5 0.238
+zsweep trimmed 0.0 5 0.523
+zsweep trimmed 0.5 5 0.436
+zsweep trimmed 1.0 5 0.355
+zsweep trimmed 1.5 5 0.312
+zsweep trimmed 2.0 5 0.275
+zsweep trimmed 3.0 5 0.209
+zsweep krum 0.0 5 0.366
+zsweep krum 0.5 5 0.288
+zsweep krum 1.0 5 0.18
+zsweep krum 1.5 5 0.157
+zsweep krum 2.0 5 0.172
+zsweep krum 3.0 5 0.202
+zsweep fedavg 0.0 6 0.264
+zsweep fedavg 0.5 6 0.241
+zsweep fedavg 1.0 6 0.226
+zsweep fedavg 1.5 6 0.213
+zsweep fedavg 2.0 6 0.206
+zsweep fedavg 3.0 6 0.2
+zsweep trimmed 0.0 6 0.245
+zsweep trimmed 0.5 6 0.217
+zsweep trimmed 1.0 6 0.199
+zsweep trimmed 1.5 6 0.2
+zsweep trimmed 2.0 6 0.198
+zsweep trimmed 3.0 6 0.194
+zsweep krum 0.0 6 0.165
+zsweep krum 0.5 6 0.206
+zsweep krum 1.0 6 0.211
+zsweep krum 1.5 6 0.215
+zsweep krum 2.0 6 0.162
+zsweep krum 3.0 6 0.14
+zsweep fedavg 0.0 7 0.659
+zsweep fedavg 0.5 7 0.616
+zsweep fedavg 1.0 7 0.575
+zsweep fedavg 1.5 7 0.536
+zsweep fedavg 2.0 7 0.504
+zsweep fedavg 3.0 7 0.466
+zsweep trimmed 0.0 7 0.673
+zsweep trimmed 0.5 7 0.616
+zsweep trimmed 1.0 7 0.559
+zsweep trimmed 1.5 7 0.514
+zsweep trimmed 2.0 7 0.493
+zsweep trimmed 3.0 7 0.47
+zsweep krum 0.0 7 0.659
+zsweep krum 0.5 7 0.496
+zsweep krum 1.0 7 0.451
+zsweep krum 1.5 7 0.385
+zsweep krum 2.0 7 0.529
+zsweep krum 3.0 7 0.552
+zsweep fedavg 0.0 8 0.399
+zsweep fedavg 0.5 8 0.378
+zsweep fedavg 1.0 8 0.363
+zsweep fedavg 1.5 8 0.354
+zsweep fedavg 2.0 8 0.348
+zsweep fedavg 3.0 8 0.341
+zsweep trimmed 0.0 8 0.379
+zsweep trimmed 0.5 8 0.362
+zsweep trimmed 1.0 8 0.353
+zsweep trimmed 1.5 8 0.348
+zsweep trimmed 2.0 8 0.345
+zsweep trimmed 3.0 8 0.34
+zsweep krum 0.0 8 0.399
+zsweep krum 0.5 8 0.348
+zsweep krum 1.0 8 0.345
+zsweep krum 1.5 8 0.364
+zsweep krum 2.0 8 0.364
+zsweep krum 3.0 8 0.364
+zsweep fedavg 0.0 9 0.639
+zsweep fedavg 0.5 9 0.574
+zsweep fedavg 1.0 9 0.506
+zsweep fedavg 1.5 9 0.443
+zsweep fedavg 2.0 9 0.384
+zsweep fedavg 3.0 9 0.302
+zsweep trimmed 0.0 9 0.667
+zsweep trimmed 0.5 9 0.578
+zsweep trimmed 1.0 9 0.489
+zsweep trimmed 1.5 9 0.412
+zsweep trimmed 2.0 9 0.36
+zsweep trimmed 3.0 9 0.314
+zsweep krum 0.0 9 0.639
+zsweep krum 0.5 9 0.424
+zsweep krum 1.0 9 0.451
+zsweep krum 1.5 9 0.687
+zsweep krum 2.0 9 0.684
+zsweep krum 3.0 9 0.684
+rerun sweep_zsweep
+
+COMPARISON with the original results/*.csv (max absolute difference in PR-AUC over all rows)
+ frontier: rows old 90, new 90, matched 90, max |diff| = 0.00e+00, rows differing > 1e-9: 0
+     beta: rows old 180, new 180, matched 180, max |diff| = 0.00e+00, rows differing > 1e-9: 0
+ fraction: rows old 210, new 210, matched 210, max |diff| = 0.00e+00, rows differing > 1e-9: 0
+   zsweep: rows old 180, new 180, matched 180, max |diff| = 0.00e+00, rows differing > 1e-9: 0
+RERUN DONE

@@ -1,10 +1,10 @@
 """
-fed_core.py — Runnable federated-learning harness for FedTBML (Paper B core).
+fed_core.py - Runnable federated-learning harness for FedTBML.
 
 What it demonstrates end-to-end, with no heavy dependencies (numpy + sklearn metrics):
   1. NON-IID partition of customs declarations across jurisdiction-clients.
   2. Federated training of a logistic-regression detector (manual FedAvg loop;
-     maps 1:1 onto flwr later — see flower_gnn.py).
+     maps 1:1 onto flwr later - see flower_gnn.py).
   3. A POISONED client (a launderer-controlled customs node) under three attacks:
        - label : flip labels locally to suppress its own corridor
        - signflip : send the negated local update
@@ -12,11 +12,11 @@ What it demonstrates end-to-end, with no heavy dependencies (numpy + sklearn met
   4. ROBUST AGGREGATION (coordinate-wise trimmed mean, multi-Krum) vs vanilla FedAvg.
   5. Optional DP-SGD (per-example gradient clipping + Gaussian noise); pair with
      dp_accountant.py to report the (epsilon, delta) budget.
-  6. PR-AUC (average precision) as the headline metric — appropriate under the
+  6. PR-AUC (average precision) as the headline metric - appropriate under the
      extreme class imbalance of TBML detection.
 
 The Paper-B claim this lets you pre-test: poisoning visibly degrades FedAvg, and
-trimmed-mean / Krum recover most of the lost detection — on trade data, under a
+trimmed-mean / Krum recover most of the lost detection - on trade data, under a
 strategically-motivated adversary that the prior art (TaxFL, SafeLogFL, Suzumura,
 the FedGraphNN/SplitNN line) does not model.
 """
@@ -52,15 +52,40 @@ def local_train(
 ) -> np.ndarray:
     """One client's local optimisation from the broadcast global weights w0.
 
-    If dp is given ({'clip': C, 'noise_mult': sigma}), runs DP-SGD: per-example
+    If dp is given ({'clip': C, 'noise_mult': sigma, 'sampler': 'poisson'|'shuffle'}),
+    runs DP-SGD with Poisson subsampling by default ('shuffle' reproduces the earlier
+    fixed-batch sampler, which the Poisson accountant does NOT cover): per-example
     gradients are L2-clipped to C, summed, perturbed with N(0, (sigma*C)^2 I),
-    then averaged — the standard Abadi et al. (2016) mechanism.
+    then averaged - the standard Abadi et al. (2016) mechanism.
     """
     rng = rng or np.random.default_rng()
     Xb = np.hstack([X, np.ones((X.shape[0], 1))])
     w = w0.copy()
     n = Xb.shape[0]
+    sampler = (dp or {}).get("sampler", "poisson")
     for _ in range(epochs):
+        if dp is not None and sampler == "poisson":
+            # Poisson subsampling, matching dp_accountant.py exactly: every example
+            # joins each step independently with probability q = batch_size / n.
+            # The noisy gradient sum is divided by the EXPECTED batch size (a
+            # constant, not the realised size), and an empty draw still receives
+            # noise. steps per epoch = ceil(n / batch_size), as in the accountant.
+            q = batch_size / n
+            for _step in range(int(np.ceil(n / batch_size))):
+                sel = np.flatnonzero(rng.random(n) < q)
+                if len(sel):
+                    Xb_b, y_b = Xb[sel], y[sel]
+                    err = (_sigmoid(Xb_b @ w) - y_b)[:, None]
+                    per_ex = err * Xb_b
+                    norms = np.linalg.norm(per_ex, axis=1, keepdims=True) + 1e-12
+                    per_ex = per_ex * np.minimum(1.0, dp["clip"] / norms)
+                    g = per_ex.sum(axis=0)
+                else:
+                    g = np.zeros(Xb.shape[1])
+                g = g + rng.normal(0.0, dp["noise_mult"] * dp["clip"], size=g.shape)
+                g = g / batch_size + l2 * w
+                w = w - lr * g
+            continue
         idx = rng.permutation(n)
         for s in range(0, n, batch_size):
             b = idx[s : s + batch_size]
@@ -118,6 +143,26 @@ def agg_krum(updates: list[np.ndarray], n_byzantine: int = 1, multi: int = 1) ->
 # --------------------------------------------------------------------------- #
 # Federation                                                                   #
 # --------------------------------------------------------------------------- #
+def agg_median(updates: list[np.ndarray]) -> np.ndarray:
+    """Coordinate-wise median."""
+    return np.median(np.stack(updates), axis=0)
+
+
+def agg_geomed(updates: list[np.ndarray], iters: int = 50, eps: float = 1e-8) -> np.ndarray:
+    """Geometric median via Weiszfeld iterations."""
+    W = np.stack(updates)
+    z = W.mean(axis=0)
+    for _ in range(iters):
+        d = np.linalg.norm(W - z, axis=1)
+        wts = 1.0 / np.maximum(d, eps)
+        z_new = (W * wts[:, None]).sum(axis=0) / wts.sum()
+        if np.linalg.norm(z_new - z) < 1e-10:
+            z = z_new
+            break
+        z = z_new
+    return z
+
+
 def _split_client(Xc, yc, rng, test_frac=0.3):
     n = len(yc)
     idx = rng.permutation(n)
@@ -133,10 +178,14 @@ def run_federation(
     poison_clients: tuple[int, ...] = (),
     attack: str = "boost",
     boost_factor: float = 2.0,
+    alie_z: float = 1.0,
     dp: dict | None = None,
     beta: float = 0.2,
     seed: int = 0,
     verbose: bool = True,
+    krum_f: int | None = None,
+    target_hs6=None,
+    target_gamma: float = 1.0,
 ) -> dict:
     rng = np.random.default_rng(seed)
     feats = st.FEATURES
@@ -145,10 +194,16 @@ def run_federation(
 
     # Per-client train/test split; pool test sets for a global evaluation set.
     train, Xtest, ytest = {}, [], []
+    train_hs, hs_test, cid_test = {}, [], []
     for c in client_ids:
         sub = df[df["client_id"] == c]
         Xc = sub[feats].to_numpy(); yc = sub["label"].to_numpy().astype(float)
-        Xtr, ytr, Xte, yte = _split_client(Xc, yc, rng)
+        n_c = len(yc); idx_c = rng.permutation(n_c); cut_c = int(n_c * (1 - 0.3))
+        tr_i, te_i = idx_c[:cut_c], idx_c[cut_c:]
+        Xtr, ytr, Xte, yte = Xc[tr_i], yc[tr_i], Xc[te_i], yc[te_i]
+        if 'hs6' in sub.columns:
+            hs_all = sub['hs6'].to_numpy(); train_hs[c] = hs_all[tr_i]; hs_test.append(hs_all[te_i])
+        cid_test.append(np.full(len(te_i), c))
         train[c] = (Xtr, ytr)
         Xtest.append(Xte); ytest.append(yte)
     Xtest = np.vstack(Xtest); ytest = np.concatenate(ytest)
@@ -156,12 +211,16 @@ def run_federation(
     w_global = np.zeros(d)
     history = []
     for r in range(1, rounds + 1):
-        updates, sizes = [], []
+        upd = {}
         for c in client_ids:
             Xc, yc = train[c]
             yc_use = yc.copy()
             if c in poison_clients and attack == "label":
                 yc_use = 1.0 - yc_use                       # local label flip
+            if c in poison_clients and attack == "targeted" and target_hs6 is not None:
+                # TARGETED suppression: the attacker relabels its own positives on the
+                # target commodity lines as negative. Knowledge: own local data only.
+                yc_use[np.isin(train_hs[c], list(target_hs6)) & (yc_use == 1)] = 0.0
             w_c = local_train(w_global, Xc, yc_use, dp=dp,
                               rng=np.random.default_rng(seed + r * 100 + c))
             if c in poison_clients and attack == "signflip":
@@ -169,14 +228,39 @@ def run_federation(
             elif c in poison_clients and attack == "boost":
                 # model-replacement: scale by #clients so it dominates the average
                 w_c = w_global - boost_factor * len(client_ids) * (w_c - w_global)
-            updates.append(w_c); sizes.append(len(yc))
+            if c in poison_clients and attack == 'targeted' and target_gamma != 1.0:
+                w_c = w_global + target_gamma * (w_c - w_global)
+            upd[c] = w_c
+
+        # ALIE (Baruch et al., 2019): omniscient, defence-AWARE attack. Malicious
+        # clients set their update to mu - z*sigma of the HONEST updates (coordinate-
+        # wise), staying inside the natural variance so distance/coordinate defences
+        # (Krum, trimmed mean) cannot flag it, yet biasing the model over rounds.
+        # A robustness benchmark MUST include this; naive attacks alone make robust
+        # aggregation look trivially safe.
+        mal = [c for c in client_ids if c in poison_clients]
+        honest = [c for c in client_ids if c not in poison_clients]
+        if attack == "alie" and mal and honest:
+            H = np.stack([upd[c] for c in honest])
+            mu, sigma = H.mean(axis=0), H.std(axis=0)
+            mal_update = mu - alie_z * sigma
+            for c in mal:
+                upd[c] = mal_update
+
+        updates = [upd[c] for c in client_ids]
+        sizes = [len(train[c][1]) for c in client_ids]
 
         if agg == "fedavg":
             w_global = agg_fedavg(updates, sizes)
         elif agg == "trimmed":
             w_global = agg_trimmed_mean(updates, beta=beta)
         elif agg == "krum":
-            w_global = agg_krum(updates, n_byzantine=max(1, len(poison_clients)), multi=2)
+            f_assumed = krum_f if krum_f is not None else max(1, len(poison_clients))
+            w_global = agg_krum(updates, n_byzantine=f_assumed, multi=2)
+        elif agg == "median":
+            w_global = agg_median(updates)
+        elif agg == "geomed":
+            w_global = agg_geomed(updates)
         else:
             raise ValueError(f"unknown aggregator: {agg}")
 
@@ -188,7 +272,8 @@ def run_federation(
             print(f"  round {r:2d}  PR-AUC={ap:.4f}  ROC-AUC={roc:.4f}")
 
     return {"history": history, "final_ap": history[-1][1], "final_roc": history[-1][2],
-            "w": w_global}
+            "w": w_global, "p": p, "y": ytest, "cid": np.concatenate(cid_test),
+            "hs6": (np.concatenate(hs_test) if hs_test else None)}
 
 
 def _demo():
@@ -218,15 +303,16 @@ def _demo():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="FedTBML federated harness (Paper B core)")
+    ap = argparse.ArgumentParser(description="FedTBML federated harness")
     ap.add_argument("--demo", action="store_true", help="run the clean/poisoned/robust comparison")
     ap.add_argument("--clients", type=int, default=8)
     ap.add_argument("--per-client", type=int, default=4000)
     ap.add_argument("--rounds", type=int, default=10)
     ap.add_argument("--agg", choices=["fedavg", "trimmed", "krum"], default="fedavg")
     ap.add_argument("--poison", type=int, default=0, help="number of malicious clients")
-    ap.add_argument("--attack", choices=["label", "signflip", "boost"], default="boost")
+    ap.add_argument("--attack", choices=["label", "signflip", "boost", "alie"], default="boost")
     ap.add_argument("--beta", type=float, default=0.2, help="trim fraction for trimmed-mean")
+    ap.add_argument("--alie-z", type=float, default=1.0, help="ALIE perturbation strength")
     ap.add_argument("--prevalence-scale", type=float, default=1.0)
     ap.add_argument("--dp", action="store_true", help="train clients with DP-SGD")
     ap.add_argument("--noise", type=float, default=1.0, help="DP noise multiplier (sigma)")
@@ -243,4 +329,4 @@ if __name__ == "__main__":
         pc = tuple(range(a.poison))
         print(f"clients={a.clients} agg={a.agg} poison={pc} attack={a.attack} dp={bool(dp)}")
         run_federation(df, rounds=a.rounds, agg=a.agg, poison_clients=pc,
-                       attack=a.attack, beta=a.beta, dp=dp, seed=a.seed)
+                       attack=a.attack, beta=a.beta, alie_z=a.alie_z, dp=dp, seed=a.seed)

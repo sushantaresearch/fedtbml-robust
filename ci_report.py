@@ -1,8 +1,8 @@
 """
-ci_report.py — multi-seed confidence intervals for the headline FedTBML results.
+ci_report.py - multi-seed confidence intervals for the headline FedTBML results.
 
-Turns the single-run numbers into mean ± 95% CI (Student-t) over N seeds — the
-step between "validated" and "a reviewer will accept it". Covers the three
+Turns the single-run numbers into mean ± 95% CI (Student-t) over N seeds - the
+step between "validated" and "ready for scrutiny". Covers the three
 headline results:
   1. benchmark retention frontier (aggregator x attack),
   2. the GNN-vs-LR reference-system ablation (across relational_strength),
@@ -36,7 +36,7 @@ def mean_ci(vals, conf: float = 0.95):
 def benchmark_ci(seeds, het=1.0, fraction=0.25, attacks=("boost", "alie"),
                  aggs=("fedavg", "trimmed", "krum"), rounds=8,
                  n_clients=8, per_client=3000):
-    print(f"[1] Benchmark retention — mean ± 95% CI over {len(seeds)} seeds "
+    print(f"[1] Benchmark retention - mean ± 95% CI over {len(seeds)} seeds "
           f"(het={het}, {int(fraction * n_clients)}/{n_clients} malicious)\n")
     pc = tuple(range(int(round(fraction * n_clients))))
     cols = {(agg, atk): [] for agg in aggs for atk in attacks}
@@ -61,7 +61,7 @@ def benchmark_ci(seeds, het=1.0, fraction=0.25, attacks=("boost", "alie"),
 
 
 def ablation_ci(seeds, overlap=0.5, rs_values=(0.0, 0.5, 1.0), epochs=150, per_client=700):
-    print(f"\n[2] GNN ablation — mean ± 95% CI over {len(seeds)} seeds "
+    print(f"\n[2] GNN ablation - mean ± 95% CI over {len(seeds)} seeds "
           f"(entity_overlap={overlap}, epochs={epochs})\n")
     print(f"  {'relational_strength':>20} | {'LR PR-AUC':>18} | {'GNN PR-AUC':>18}")
     print(f"  {'-'*20}-+-{'-'*18}-+-{'-'*18}")
@@ -80,7 +80,7 @@ def ablation_ci(seeds, overlap=0.5, rs_values=(0.0, 0.5, 1.0), epochs=150, per_c
 
 
 def federated_ci(seeds):
-    print(f"\n[3] Federated GNN under poisoning — mean ± 95% CI over {len(seeds)} seeds\n")
+    print(f"\n[3] Federated GNN under poisoning - mean ± 95% CI over {len(seeds)} seeds\n")
     conds = {
         "clean FedAvg": dict(agg="fedavg", poison_client=None),
         "poisoned FedAvg": dict(agg="fedavg", poison_client=0),

@@ -1,0 +1,11 @@
+﻿Poisson sampler : 5400 steps, batch size mean 256.1 (target 256), var 227.8 (target n*q*(1-q) = 224.8), min 202, max 316
+Legacy shuffle  : batch sizes are fixed [256, 256, 256, 256, 256, 256, 256, 256, 52]  (variance 0, last batch 52)
+  accountant assumes q = 0.1219, steps = 216
+
+DP slice, clean FedAvg, minority-class PR-AUC, 10 seeds, mean +/- 95% CI
+ sigma     eps |   Poisson (matches accountant) |         legacy shuffle
+0 (no DP)     inf |                  0.615 +/- 0.107 |                   same
+   0.5   80.95 |                  0.064 +/- 0.020 |          0.064 +/- 0.021
+   1.0   14.29 |                  0.064 +/- 0.020 |          0.065 +/- 0.021
+   2.0    4.78 |                  0.064 +/- 0.020 |          0.066 +/- 0.022
+   4.0    2.01 |                  0.064 +/- 0.020 |          0.069 +/- 0.024
