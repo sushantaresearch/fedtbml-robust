@@ -45,7 +45,7 @@ for k, key in (("scale_abs", "abs_dev_from_hs6_median"), ("scale_logq", "log_qua
 
 # regenerated GNN figure (left: regime at overlap 0.5; right: overlap sweep at relational strength 1) -- from graph_eval.csv
 import matplotlib; matplotlib.use("Agg"); matplotlib.rcParams["pdf.fonttype"] = 42; import matplotlib.pyplot as plt
-fig, ax = plt.subplots(1, 2, figsize=(7.0, 3.0))
+fig, ax = plt.subplots(1, 2, figsize=(5.17, 2.4))
 def ln(a, xs, mdl, rs=None, ov=None, **st):
     mm = []
     for x in xs:

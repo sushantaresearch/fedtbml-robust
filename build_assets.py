@@ -183,7 +183,7 @@ for smp in ("poisson", "shuffle"):
     N[f"dps_{smp}"] = f3(ds[(ds.sampler == smp) & (ds.sigma > 0)].ap.mean())
 # figure (greyscale-safe: markers and line styles differ)
 import matplotlib; matplotlib.use("Agg"); matplotlib.rcParams["pdf.fonttype"] = 42; import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(5.4, 3.5)); xs = np.arange(len(SIG))
+fig, ax = plt.subplots(figsize=(5.17, 3.1)); xs = np.arange(len(SIG))
 sty = {0.5: ("o", ":", "0.6"), 1.0: ("s", "-", "0.0"), 5.0: ("^", "--", "0.3"), 25.0: ("D", "-.", "0.45"), 100.0: ("v", (0, (1, 1)), "0.75")}
 for C in CL:
     mm = [mean_ci(dc[(dc["clip"] == C) & (dc["sigma"] == s)].ap.values) for s in SIG]

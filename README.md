@@ -57,6 +57,8 @@ Run scripts from the repository root.
 
 ## Notes on what the results show
 
+v1.1.3 changes comments in fed_core.py and the figure sizes in build_assets.py, build_assets2.py and redraw_fraction.py (figures are now drawn at their printed width). No result, number or model code changes.
+
 v1.1.2 adds a tuned-learning-rate sensitivity run and a norm-bounding baseline (results_rev/r2_*.csv). At the tuned rate (4.0, chosen on separate seeds) all aggregators reach clean PR-AUC of about 0.995 and ALIE does little harm; model replacement still defeats FedAvg and trimmed mean. The fixed-rate (0.2) results remain the primary ones.
 
 
