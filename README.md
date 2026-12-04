@@ -43,6 +43,8 @@ python rev_run.py frontier                  # also: krumf targeted baselines pre
 python graph_eval.py && python graph_ablation.py
 python dp_check.py && python dp_clip.py
 python boost_scale.py
+python dp_lr_control.py && python dp_lr_noise.py   # post-hoc learning-rate diagnostic
+python build_assets.py && python build_assets2.py && python build_assets3.py   # tables, numbers, figures
 python rev_tables.py                        # writes results_rev/TABLES.md
 ```
 
@@ -56,8 +58,10 @@ Run scripts from the repository root.
   looks good, because it pays a clean-accuracy cost.
 - A single malicious client destroys FedAvg only once its update is scaled
   sufficiently (see `boost_scale.py`).
-- The collapse of detection under DP-SGD at this class imbalance is driven by
-  gradient clipping, not by privacy noise (see `dp_clip.py`).
+- The collapse of minority-class screening under DP-SGD at this class imbalance is
+  driven by clipping-induced loss of step size, not by privacy noise (see `dp_clip.py`).
+  A post-hoc diagnostic (`dp_lr_control.py`, `dp_lr_noise.py`) shows that scaling the
+  local learning rate by 32 at C=1 restores PR-AUC to 0.968, also at epsilon about 2.01.
 - Boosted trees on entity-level aggregates match or beat the GCN, so the results
   support "entity-level information is needed when laundering is relational", not
   "a graph network is needed". The generator has an entity-degree shortcut that
@@ -87,6 +91,6 @@ reported results; `python export_data.py --verify` checks them against
 
 MIT License (see `LICENSE`). Data files: CC BY 4.0.
 
-Archive: Zenodo, version DOI [10.5281/zenodo.24844627](https://doi.org/10.5281/zenodo.24844627)
-(v1.1.0); all versions [10.5281/zenodo.20555008](https://doi.org/10.5281/zenodo.20555008).
+Archive: Zenodo, version DOI [10.5281/zenodo.24846440](https://doi.org/10.5281/zenodo.24846440)
+(v1.1.1); all versions [10.5281/zenodo.20555008](https://doi.org/10.5281/zenodo.20555008).
 Cite via `CITATION.cff`.
