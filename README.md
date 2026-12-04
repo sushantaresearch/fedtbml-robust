@@ -44,6 +44,10 @@ python graph_eval.py && python graph_ablation.py
 python dp_check.py && python dp_clip.py
 python boost_scale.py
 python dp_lr_control.py && python dp_lr_noise.py   # post-hoc learning-rate diagnostic
+python eps_check.py                                # epsilon accounting check (grid, fine grid, PLD)
+python beta_table.py                               # trim-fraction table, attack-induced losses
+python round2_run.py tune && python round2_run.py eval   # tuned learning rate + norm bounding (see DESIGN_LOCK_round2.md)
+python round2_report.py && python r2_table.py
 python build_assets.py && python build_assets2.py && python build_assets3.py   # tables, numbers, figures
 python rev_tables.py                        # writes results_rev/TABLES.md
 ```
@@ -52,6 +56,9 @@ Every long run is checkpointed; running a script again resumes where it stopped.
 Run scripts from the repository root.
 
 ## Notes on what the results show
+
+v1.1.2 adds a tuned-learning-rate sensitivity run and a norm-bounding baseline (results_rev/r2_*.csv). At the tuned rate (4.0, chosen on separate seeds) all aggregators reach clean PR-AUC of about 0.995 and ALIE does little harm; model replacement still defeats FedAvg and trimmed mean. The fixed-rate (0.2) results remain the primary ones.
+
 
 - Robustness depends on the attack: no aggregator wins everywhere. Under the adaptive
   ALIE attack, multi-Krum has the lowest absolute PR-AUC even though its retention
@@ -91,6 +98,5 @@ reported results; `python export_data.py --verify` checks them against
 
 MIT License (see `LICENSE`). Data files: CC BY 4.0.
 
-Archive: Zenodo, version DOI [10.5281/zenodo.24846440](https://doi.org/10.5281/zenodo.24846440)
-(v1.1.1); all versions [10.5281/zenodo.20555008](https://doi.org/10.5281/zenodo.20555008).
+Archive: Zenodo; all versions (concept DOI) [10.5281/zenodo.20555008](https://doi.org/10.5281/zenodo.20555008).
 Cite via `CITATION.cff`.

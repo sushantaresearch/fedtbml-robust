@@ -1,10 +1,10 @@
 """
-fed_core.py - Runnable federated-learning harness for FedTBML.
+fed_core.py — Runnable federated-learning harness for FedTBML (Paper B core).
 
 What it demonstrates end-to-end, with no heavy dependencies (numpy + sklearn metrics):
   1. NON-IID partition of customs declarations across jurisdiction-clients.
   2. Federated training of a logistic-regression detector (manual FedAvg loop;
-     maps 1:1 onto flwr later - see flower_gnn.py).
+     maps 1:1 onto flwr later — see flower_gnn.py).
   3. A POISONED client (a launderer-controlled customs node) under three attacks:
        - label : flip labels locally to suppress its own corridor
        - signflip : send the negated local update
@@ -12,11 +12,11 @@ What it demonstrates end-to-end, with no heavy dependencies (numpy + sklearn met
   4. ROBUST AGGREGATION (coordinate-wise trimmed mean, multi-Krum) vs vanilla FedAvg.
   5. Optional DP-SGD (per-example gradient clipping + Gaussian noise); pair with
      dp_accountant.py to report the (epsilon, delta) budget.
-  6. PR-AUC (average precision) as the headline metric - appropriate under the
+  6. PR-AUC (average precision) as the headline metric — appropriate under the
      extreme class imbalance of TBML detection.
 
 The Paper-B claim this lets you pre-test: poisoning visibly degrades FedAvg, and
-trimmed-mean / Krum recover most of the lost detection - on trade data, under a
+trimmed-mean / Krum recover most of the lost detection — on trade data, under a
 strategically-motivated adversary that the prior art (TaxFL, SafeLogFL, Suzumura,
 the FedGraphNN/SplitNN line) does not model.
 """
@@ -56,7 +56,7 @@ def local_train(
     runs DP-SGD with Poisson subsampling by default ('shuffle' reproduces the earlier
     fixed-batch sampler, which the Poisson accountant does NOT cover): per-example
     gradients are L2-clipped to C, summed, perturbed with N(0, (sigma*C)^2 I),
-    then averaged - the standard Abadi et al. (2016) mechanism.
+    then averaged — the standard Abadi et al. (2016) mechanism.
     """
     rng = rng or np.random.default_rng()
     Xb = np.hstack([X, np.ones((X.shape[0], 1))])
@@ -143,6 +143,16 @@ def agg_krum(updates: list[np.ndarray], n_byzantine: int = 1, multi: int = 1) ->
 # --------------------------------------------------------------------------- #
 # Federation                                                                   #
 # --------------------------------------------------------------------------- #
+def agg_normclip(updates, sizes, w_global):
+    """Norm bounding: scale each delta to norm <= tau (median delta norm), then size-weighted FedAvg."""
+    D = [u - w_global for u in updates]
+    nrm = np.array([np.linalg.norm(x) for x in D])
+    tau = float(np.median(nrm))
+    D = [x * min(1.0, tau / (n + 1e-12)) for x, n in zip(D, nrm)]
+    s = np.asarray(sizes, float)
+    return w_global + sum(si * x for si, x in zip(s, D)) / s.sum()
+
+
 def agg_median(updates: list[np.ndarray]) -> np.ndarray:
     """Coordinate-wise median."""
     return np.median(np.stack(updates), axis=0)
@@ -186,6 +196,7 @@ def run_federation(
     krum_f: int | None = None,
     target_hs6=None,
     target_gamma: float = 1.0,
+    lr: float = 0.2,
 ) -> dict:
     rng = np.random.default_rng(seed)
     feats = st.FEATURES
@@ -221,7 +232,7 @@ def run_federation(
                 # TARGETED suppression: the attacker relabels its own positives on the
                 # target commodity lines as negative. Knowledge: own local data only.
                 yc_use[np.isin(train_hs[c], list(target_hs6)) & (yc_use == 1)] = 0.0
-            w_c = local_train(w_global, Xc, yc_use, dp=dp,
+            w_c = local_train(w_global, Xc, yc_use, lr=lr, dp=dp,
                               rng=np.random.default_rng(seed + r * 100 + c))
             if c in poison_clients and attack == "signflip":
                 w_c = w_global - (w_c - w_global)           # negate the update (subtle)
@@ -261,6 +272,8 @@ def run_federation(
             w_global = agg_median(updates)
         elif agg == "geomed":
             w_global = agg_geomed(updates)
+        elif agg == "normclip":
+            w_global = agg_normclip(updates, sizes, w_global)
         else:
             raise ValueError(f"unknown aggregator: {agg}")
 
@@ -303,7 +316,7 @@ def _demo():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="FedTBML federated harness")
+    ap = argparse.ArgumentParser(description="FedTBML federated harness (Paper B core)")
     ap.add_argument("--demo", action="store_true", help="run the clean/poisoned/robust comparison")
     ap.add_argument("--clients", type=int, default=8)
     ap.add_argument("--per-client", type=int, default=4000)
