@@ -31,3 +31,4 @@ On seeds 0 to 9 (round 13) none of the differences reached Holm 0.05 at tau = 0.
 ## Deviations
 - None in the run or the analysis.
 - Reporting: the result is a table in the main paper (with seeds 0 to 9 beside the fresh seeds), not only a supplement table.
+- Reporting (added after review, same day, no new runs): a Supplement table with every mean, paired difference from Multi-Krum and Holm value on the fresh seeds (r15_tables.py writes it); the text compares the remaining gap at tau = 1 with Multi-Krum's clean-level gap (clean runs of results_rev/frontier_ext.csv and results_rev/r3_replication.csv). Descriptive only; no test across tau.
