@@ -51,6 +51,7 @@ python round2b_run.py check && python round2b_run.py flip && python round2b_run.
 python r3_logit_check.py                    # raw-logit PR-AUC check (post hoc)
 python r3_run.py A && python r3_run.py B && python r3_run.py C && python r3_run.py D   # selection log, Multi-Krum m, stronger ALIE at lr 4.0, seeds 10-29 (DESIGN_LOCK_round3.md)
 python r3_logit_fresh.py && python r3_extra.py   # raw-logit check on seeds 10-29; paired intervals and Holm values (DESIGN_LOCK_round3.md, addendum 3b)
+python r4_mlp.py && python r4_mlp.py timing && python build_assets4.py   # federated network check and timed re-run (DESIGN_LOCK_round4.md)
 python r3_trainonly_rel.py && python r3_trainonly_compare.py   # relational protocols with train-only preprocessing (addendum 3c); R3_OUT and R3_SEEDS split the run over processes
 python round2_report.py && python r2_table.py
 python build_assets.py && python build_assets2.py && python build_assets3.py   # tables, numbers, figures
@@ -62,6 +63,8 @@ Every long run is checkpointed; running a script again resumes where it stopped.
 Run scripts from the repository root.
 
 ## Notes on what the results show
+
+v1.1.6 (version DOI 10.5281/zenodo.24855476; all versions 10.5281/zenodo.20555008) adds a federated one-hidden-layer network check (`r4_mlp.py`, `results_rev/r4_mlp.csv`) and a timed re-run of the linear frontier with a per-run wall-clock timer (`python r4_mlp.py timing`, `results_rev/r4_timing.csv`); the plan is `DESIGN_LOCK_round4.md` and `build_assets4.py` builds the supplement table. No earlier result or model code changes.
 
 Table files are written by the build scripts; the line breaks in a few table headers were adjusted by hand for the printed layout and are not reproduced by the scripts (numbers are identical). v1.1.5 (version DOI 10.5281/zenodo.24854565; all versions 10.5281/zenodo.20555008) adds a raw-logit check on seeds 10 to 29 (`results_rev/r3_logit_fresh.csv`), the paired intervals and Holm values quoted in the supplement (`r3_extra_numbers.json`), and a re-run of the relational protocols with the declaration-level preprocessing fitted on training rows only (`results_rev/r3_trainonly_rel*.csv`, `results_rev/r3_trainonly_rel_numbers.json`; addenda 3b and 3c of `DESIGN_LOCK_round3.md`). No earlier result or model code changes.
 
