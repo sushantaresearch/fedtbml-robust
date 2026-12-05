@@ -63,7 +63,9 @@ for atk in ("boost", "alie"):
     for a, b in itertools.combinations(AG, 2):
         d = (W[a] - W[b]).values; n = len(d)
         h = d.std(ddof=1) / np.sqrt(n) * stats.t.ppf(0.975, n - 1)
-        rr.append((a, b, d.mean(), h, stats.ttest_rel(W[a], W[b]).pvalue))
+        pv = stats.ttest_rel(W[a], W[b]).pvalue
+        if not np.isfinite(pv): pv = 1.0   # identical in every seed (zero differences): no evidence of a difference
+        rr.append((a, b, d.mean(), h, pv))
     adj = holm([r[4] for r in rr])
     for r, ah in zip(rr, adj):
         res[(atk, r[0], r[1])] = (r[2], r[3], ah)
@@ -189,8 +191,8 @@ for C in CL:
     mm = [mean_ci(dc[(dc["clip"] == C) & (dc["sigma"] == s)].ap.values) for s in SIG]
     mk, ls, col = sty[C]; ax.errorbar(xs, [m[0] for m in mm], yerr=[m[1] for m in mm], marker=mk, ls=ls, color=col, capsize=2, lw=1.4, ms=5, label=f"$C={C:g}$")
 ax.axhline(float(N["dp_nodp"]), color="k", lw=0.8, ls=(0, (5, 3))); ax.text(0.02, float(N["dp_nodp"]) + 0.015, "no DP", fontsize=8)
-ax.set_xticks(xs); ax.set_xticklabels(["no noise"] + [f"$\\varepsilon\\approx${N[f'eps_{s:g}']}" for s in SIG[1:]], fontsize=8)
-ax.set_ylabel("PR-AUC (clean FedAvg)", fontsize=9); ax.set_xlabel("Privacy budget (noise multiplier increases to the right)", fontsize=9)
+ax.set_xticks(xs); ax.set_xticklabels(["no noise\n(non-private)"] + [f"$\\varepsilon\\approx${N[f'eps_{s:g}']}" for s in SIG[1:]], fontsize=8)
+ax.set_ylabel("PR-AUC (clean FedAvg)", fontsize=9); ax.set_xlabel("Noise condition and per-run $\\varepsilon$ (noise multiplier increases to the right)", fontsize=9)
 ax.set_ylim(0, 0.88); ax.legend(fontsize=8, ncol=5, frameon=False, loc="upper center"); ax.tick_params(labelsize=8)
 fig.tight_layout(); os.makedirs(OUT + "results", exist_ok=True); fig.savefig(OUT + "results/fig_dp.pdf"); plt.close(fig)
 

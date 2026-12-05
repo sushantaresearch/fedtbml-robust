@@ -47,8 +47,12 @@ python dp_lr_control.py && python dp_lr_noise.py   # post-hoc learning-rate diag
 python eps_check.py                                # epsilon accounting check (grid, fine grid, PLD)
 python beta_table.py                               # trim-fraction table, attack-induced losses
 python round2_run.py tune && python round2_run.py eval   # tuned learning rate + norm bounding (see DESIGN_LOCK_round2.md)
+python round2b_run.py check && python round2b_run.py flip && python round2b_run.py trainonly && python round2b_run.py narrow   # label/sign flip, train-only preprocessing, narrow target set (DESIGN_LOCK_round2b.md)
+python r3_logit_check.py                    # raw-logit PR-AUC check (post hoc)
+python r3_run.py A && python r3_run.py B && python r3_run.py C && python r3_run.py D   # selection log, Multi-Krum m, stronger ALIE at lr 4.0, seeds 10-29 (DESIGN_LOCK_round3.md)
 python round2_report.py && python r2_table.py
 python build_assets.py && python build_assets2.py && python build_assets3.py   # tables, numbers, figures
+python round2b_tables.py && python round3_tables.py   # run after build_assets3.py (round2b_tables.py reads a table it writes)
 python rev_tables.py                        # writes results_rev/TABLES.md
 ```
 
@@ -56,6 +60,8 @@ Every long run is checkpointed; running a script again resumes where it stopped.
 Run scripts from the repository root.
 
 ## Notes on what the results show
+
+Table files are written by the build scripts; the line breaks in a few table headers were adjusted by hand for the printed layout and are not reproduced by the scripts (numbers are identical). v1.1.4 adds the round 2b and round 3 experiments: label-flip and sign-flip runs, a train-only preprocessing check, a narrow target set (`results_rev/r2b_*.csv`), a Multi-Krum selection log, an ensemble-size sensitivity, a stronger ALIE grid at the tuned learning rate, a replication on seeds 10 to 29, and a raw-logit check of the PR-AUC under model replacement (`results_rev/r3_*.csv`). `fed_core.py` gets one optional argument (`train_only`, default off), so every earlier result is unchanged. `build_assets.py` now sets the Holm p-value to 1 when two aggregators give identical scores in every seed (this changes one table cell: FedAvg vs trimmed mean under model replacement). The design plans are `DESIGN_LOCK_round2b.md` and `DESIGN_LOCK_round3.md`.
 
 v1.1.3 changes comments in fed_core.py and the figure sizes in build_assets.py, build_assets2.py and redraw_fraction.py (figures are now drawn at their printed width). No result, number or model code changes.
 

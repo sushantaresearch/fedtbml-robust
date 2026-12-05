@@ -1,0 +1,37 @@
+flip seed 0
+flip seed 1
+flip seed 2
+flip seed 3
+flip seed 4
+flip seed 5
+flip seed 6
+flip seed 7
+flip seed 8
+flip seed 9
+trainonly seed 0
+trainonly seed 1
+trainonly seed 2
+trainonly seed 3
+trainonly seed 4
+trainonly seed 5
+trainonly seed 0
+trainonly seed 1
+trainonly seed 2
+trainonly seed 3
+trainonly seed 4
+trainonly seed 5
+trainonly seed 6
+trainonly seed 7
+trainonly seed 8
+trainonly seed 9
+narrow seed 0 lines 1
+narrow seed 1 lines 1
+narrow seed 2 lines 1
+narrow seed 3 lines 1
+narrow seed 4 lines 1
+narrow seed 5 lines 1
+narrow seed 6 lines 1
+narrow seed 7 lines 1
+narrow seed 8 lines 2
+narrow seed 9 lines 1
+DONE

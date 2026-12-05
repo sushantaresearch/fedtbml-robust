@@ -181,6 +181,35 @@ def _split_client(Xc, yc, rng, test_frac=0.3):
     return Xc[tr], yc[tr], Xc[te], yc[te]
 
 
+
+def _train_only_features(df, client_ids, split_idx):
+    """Round 2b (D2): recompute the location-dependent features from TRAINING rows only.
+    HS6 median per (client, hs6) from that client's training rows (fallback: the client's training median);
+    pooled standardisation of value per kg / per unit from the pooled training rows."""
+    tr = {}; vpk_all = []; vpu_all = []
+    for c in client_ids:
+        sub = df[df["client_id"] == c]; s = sub.iloc[split_idx[c]]
+        tr[c] = s
+        vpk_all.append(np.log(s["declared_unit_value"] / s["weight"].clip(lower=1e-3)).to_numpy())
+        vpu_all.append(np.log(s["declared_unit_value"] / s["quantity"].clip(lower=1e-3)).to_numpy())
+    vpk_all = np.concatenate(vpk_all); vpu_all = np.concatenate(vpu_all)
+    mk, sk = vpk_all.mean(), vpk_all.std(ddof=1); mu, su = vpu_all.mean(), vpu_all.std(ddof=1)
+    out = {}
+    for c in client_ids:
+        sub = df[df["client_id"] == c]; s = tr[c]
+        med = s.groupby("hs6")["declared_unit_value"].median()
+        fb = s["declared_unit_value"].median()
+        hm = sub["hs6"].map(med).fillna(fb).to_numpy()
+        dv = sub["declared_unit_value"].to_numpy()
+        dev = np.log(dv / hm)
+        vpk = np.log(dv / sub["weight"].clip(lower=1e-3).to_numpy())
+        vpu = np.log(dv / sub["quantity"].clip(lower=1e-3).to_numpy())
+        out[c] = np.column_stack([np.log(dv), dev, np.abs(dev), np.log(sub["quantity"].to_numpy()),
+                                  np.log(sub["weight"].clip(lower=1e-3).to_numpy()),
+                                  (vpk - mk) / (sk + 1e-9), (vpu - mu) / (su + 1e-9)])
+    return out
+
+
 def run_federation(
     df,
     rounds: int = 10,
@@ -197,18 +226,27 @@ def run_federation(
     target_hs6=None,
     target_gamma: float = 1.0,
     lr: float = 0.2,
+    train_only: bool = False,
 ) -> dict:
     rng = np.random.default_rng(seed)
     feats = st.FEATURES
     client_ids = sorted(df["client_id"].unique())
     d = len(feats) + 1  # + bias
 
+    X_over = None
+    if train_only:
+        rng_pre = np.random.default_rng(seed); split_pre = {}
+        for c in client_ids:
+            n_c = int((df["client_id"] == c).sum()); ix = rng_pre.permutation(n_c)
+            split_pre[c] = ix[: int(n_c * (1 - 0.3))]
+        X_over = _train_only_features(df, client_ids, split_pre)
+
     # Per-client train/test split; pool test sets for a global evaluation set.
     train, Xtest, ytest = {}, [], []
     train_hs, hs_test, cid_test = {}, [], []
     for c in client_ids:
         sub = df[df["client_id"] == c]
-        Xc = sub[feats].to_numpy(); yc = sub["label"].to_numpy().astype(float)
+        Xc = sub[feats].to_numpy() if X_over is None else X_over[c]; yc = sub["label"].to_numpy().astype(float)
         n_c = len(yc); idx_c = rng.permutation(n_c); cut_c = int(n_c * (1 - 0.3))
         tr_i, te_i = idx_c[:cut_c], idx_c[cut_c:]
         Xtr, ytr, Xte, yte = Xc[tr_i], yc[tr_i], Xc[te_i], yc[te_i]
