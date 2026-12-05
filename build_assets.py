@@ -127,7 +127,7 @@ for (prev, het), g in pv.groupby(["prev", "het"], sort=False):
     N[f"pv_{prev:g}_{het:g}_real"] = f"{100*g.realised_prev.mean():.2f}"
 N["pv_gap_min"] = f"{min(x[0] for x in gaps):+.3f}"; N["pv_gap_max"] = f"{max(x[0] for x in gaps):+.3f}"; N["pv_gap_pmax"] = pfmt(max(x[1] for x in gaps))
 N["pv_fed_ahead"] = str(fed_ahead); N["pv_cells"] = str(len(rows))
-tab("tab_prev.tex", "\\begin{tabular}{ccccccc}\n\\toprule\nPrevalence & $h$ & FedAvg clean & FedAvg ALIE & Krum clean & Krum ALIE & Krum $-$ FedAvg, naive \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+tab("tab_prev.tex", "\\begin{tabular}{ccccccc}\n\\toprule\nPrevalence & $h$ & FedAvg clean & FedAvg ALIE & Multi-Krum clean & Multi-Krum ALIE & Multi-Krum $-$ FedAvg, naive \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
 
 # ------------------------------------------------------------------ public synthetic data (DATE)
 dt = pd.read_csv(R + "date_transfer.csv"); rows = []

@@ -19,17 +19,26 @@ def fp(p):
     return "$<$0.001" if p < 0.001 else f"{p:.3f}"
 
 
+def fr(x):  # round 17: smallest to largest Holm p of the four Multi-Krum contrasts
+    lo, hi = x.min(), x.max()
+    return fp(hi) if (hi < 0.001 or fp(lo) == fp(hi)) else f"{fp(lo)}--{fp(hi)}"
+
+
+def fp4(p):  # round 17: four decimals in the detail table, so values near 0.05 are not shown as 0.050
+    return "$<$0.001" if p < 0.001 else f"{p:.4f}"
+
+
 def row(tau, seeds, S, C, T):
     s = S[S.tau == tau].set_index("agg")["mean"]; others = s.drop("krum")
     k = C[(C.tau == tau) & (C["agg"] == "krum")]
     t = T[(T.A == "krum") | (T.B == "krum")]
     tl = "0" if tau == 0 else ("0.5" if tau == 0.5 else "1")
     return (f"{tl} & {seeds} & {s['krum']:.3f} & {others.min():.3f}--{others.max():.3f} & "
-            f"{int(k.r_mal_any.sum())} of {int(k.rounds.sum())} & {fp(t.holm_t.min())} & {fp(t.holm_w.min())} \\\\")
+            f"{int(k.r_mal_any.sum())} of {int(k.rounds.sum())} & {fr(t.holm_t)} & {fr(t.holm_w)} \\\\")
 
 
 L = [r"\begin{tabular}{llccccc}", r"\toprule",
-     r"$\tau$ & Seeds & \shortstack{Multi-\\Krum} & \shortstack{Other four\\(range)} & \shortstack{Rounds with a\\malicious pick} & \shortstack{Min.\ Holm\\$p$ ($t$)} & \shortstack{Min.\ Holm\\$p$ (W)} \\",
+     r"$\tau$ & Seeds & \shortstack{Multi-\\Krum} & \shortstack{Other four\\(range)} & \shortstack{Rounds with a\\malicious pick} & \shortstack{Holm $p$ ($t$),\\range} & \shortstack{Holm $p$ (W),\\range} \\",
      r"\midrule"]
 for tau in (0.0, 0.5, 1.0):
     L.append(row(tau, "0--9", S13, C13, T13[(T13.family == "C") & (T13.seeds == f"lr0.2_tau{tau}")]))
@@ -68,7 +77,7 @@ for tau in (0.0, 0.5, 1.0):
         d = (c[c["agg"] == a].set_index("seed").ap - k).dropna()
         h = stats.t.ppf(0.975, len(d) - 1) * d.std(ddof=1) / len(d) ** 0.5
         rr = T[((T.A == a) & (T.B == "krum")) | ((T.A == "krum") & (T.B == a))].iloc[0]
-        D.append(f"{first} & {name} & {pm(s15.loc[a, 'mean'], s15.loc[a, 'ci'])} & {sgn(d.mean(), h)} & {fp(rr.holm_t)} & {fp(rr.holm_w)} \\\\")
+        D.append(f"{first} & {name} & {pm(s15.loc[a, 'mean'], s15.loc[a, 'ci'])} & {sgn(d.mean(), h)} & {fp4(rr.holm_t)} & {fp4(rr.holm_w)} \\\\")
     D.append(r"\midrule" if tau != 1.0 else r"\bottomrule")
 D.append(r"\end{tabular}")
 open("manuscript_rev/tab_r15_fresh_detail.tex", "w", encoding="utf-8", newline="\n").write("\n".join(D) + "\n")

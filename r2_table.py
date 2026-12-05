@@ -3,7 +3,7 @@ import os; os.makedirs("manuscript_rev", exist_ok=True)
 import pandas as pd, numpy as np
 from scipy import stats
 d = pd.read_csv("results_rev/r2_eval.csv")
-name = {"fedavg": "FedAvg", "trimmed": "Trimmed mean", "krum": "Multi-Krum", "median": "Median", "geomed": "Geometric median", "normclip": "Norm bounding"}
+name = {"fedavg": "FedAvg", "trimmed": "Trimmed mean", "krum": "Multi-Krum", "median": "Coord.\\ median", "geomed": "Geometric median", "normclip": "Norm bounding"}
 def ci(x):
     x = np.asarray(x, float); return x.mean(), stats.t.ppf(.975, len(x)-1) * x.std(ddof=1) / np.sqrt(len(x))
 L = [r"\setlength{\tabcolsep}{3pt}%", r"\begin{tabular}{llccc}", r"\hline", r"\shortstack{Learning\\rate} & Aggregator & Clean & \shortstack{Model replacement\\(retention)} & \shortstack{ALIE\\(retention)} \\", r"\hline"]

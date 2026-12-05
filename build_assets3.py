@@ -7,7 +7,8 @@ n = pd.read_csv(R + "dp_lr_noise.csv"); c = pd.read_csv(R + "dp_lr_control.csv")
 SIG = (0.0, 0.5, 1.0, 2.0, 4.0)
 steps, q = dpa.steps_from_config(2100, 256, 3, 8)
 eps = {s: float(dpa.compute_epsilon(s, q, steps)) for s in SIG if s > 0}
-hdr = " & ".join(["$\\sigma=0$ (no noise)"] + [f"$\\sigma={s:g}$, $\\varepsilon\\approx{eps[s]:.2f}$" for s in SIG[1:]])
+# round 17: the printed (two-line) header and column spacing, as in the paper (layout only; numbers unchanged)
+hdr = " & ".join(["\\shortstack{$\\sigma=0$\\\\(no noise)}"] + [f"\\shortstack{{$\\sigma={s:g}$\\\\$\\varepsilon\\approx{eps[s]:.2f}$}}" for s in SIG[1:]])
 pm = lambda a: "${:.3f} \\pm {:.3f}$".format(*mean_ci(np.asarray(a, float)))
 rows = []
 for m in (1, 2, 4, 8, 16, 32):
@@ -20,7 +21,7 @@ for m in (1, 2, 4, 8, 16, 32):
             v = n[(n.lr_mult == m) & (n.sigma == s)].ap.values; assert len(v) == 10
             cells.append(pm(v))
         rows.append(f"$\\times{m}$ & " + " & ".join(cells) + " \\\\")
-open(OUT + "tab_dp_lr.tex", "w").write("\\begin{tabular}{lccccc}\n\\toprule\nLearning-rate multiple & " + hdr + " \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+open(OUT + "tab_dp_lr.tex", "w").write("\\setlength{\\tabcolsep}{3pt}%\n\\begin{tabular}{lccccc}\n\\toprule\n\\shortstack{Learning-rate\\\\multiple} & " + hdr + " \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
 N = {}
 for m in (8, 16, 32):
     for s in SIG:
