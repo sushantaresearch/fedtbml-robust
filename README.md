@@ -115,3 +115,5 @@ MIT License (see `LICENSE`). Data files: CC BY 4.0.
 
 Archive: Zenodo; all versions (concept DOI) [10.5281/zenodo.20555008](https://doi.org/10.5281/zenodo.20555008).
 Cite via `CITATION.cff`.
+
+v1.1.7 (version DOI 10.5281/zenodo.24856021; all versions 10.5281/zenodo.20555008) replaces the results of the federated network check and the timed re-run (`results_rev/r4_mlp.csv`, `results_rev/r4_timing.csv`) with the same code run in the pinned environment on the author's laptop (Python 3.12.10, NumPy 2.4.4). The earlier Linux runs (Python 3.10.12, NumPy 2.2.6) are kept as `results_rev/r4_mlp_linuxvm.csv` and `results_rev/r4_timing_linuxvm.csv`. Across the two machines the linear model and the network at local rate 0.2 give identical results (maximum PR-AUC difference 0); the network at rate 2.0 does not (122 of 150 runs differ), so its values are not reproducible across platforms. `build_assets4.py` now also writes this comparison. The deviation is logged in `DESIGN_LOCK_round4.md`. The v1.1.6 sentence above about the first runs applies to the Linux files only.

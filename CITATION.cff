@@ -7,12 +7,12 @@ authors:
     given-names: Sushanta
     orcid: "https://orcid.org/0009-0007-8071-6971"
     affiliation: "National Board of Revenue, Bangladesh, Dhaka-1207"
-version: "1.1.6"
+version: "1.1.7"
 date-released: "2026-12-05"
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24855476
-    description: "This version (v1.1.6)"
+    value: 10.5281/zenodo.24856021
+    description: "This version (v1.1.7)"
   - type: doi
     value: 10.5281/zenodo.20555008
     description: "All versions (concept DOI)"
