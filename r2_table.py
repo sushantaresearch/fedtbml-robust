@@ -6,7 +6,7 @@ d = pd.read_csv("results_rev/r2_eval.csv")
 name = {"fedavg": "FedAvg", "trimmed": "Trimmed mean", "krum": "Multi-Krum", "median": "Median", "geomed": "Geometric median", "normclip": "Norm bounding"}
 def ci(x):
     x = np.asarray(x, float); return x.mean(), stats.t.ppf(.975, len(x)-1) * x.std(ddof=1) / np.sqrt(len(x))
-L = [r"\begin{tabular}{llccc}", r"\hline", r"Learning rate & Aggregator & Clean & Model replacement (retention) & ALIE (retention) \\", r"\hline"]
+L = [r"\setlength{\tabcolsep}{3pt}%", r"\begin{tabular}{llccc}", r"\hline", r"\shortstack{Learning\\rate} & Aggregator & Clean & \shortstack{Model replacement\\(retention)} & \shortstack{ALIE\\(retention)} \\", r"\hline"]
 for lr in sorted(d.lr.unique()):
     for i, agg in enumerate(name):
         g = lambda a: d[(d.lr == lr) & (d["agg"] == agg) & (d.attack == a)].sort_values("seed").ap.values

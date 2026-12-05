@@ -66,7 +66,7 @@ N["narrow_share_test_mean"] = float(g.share_rows_test.mean()); N["narrow_npos_in
 # federated GCN table
 fg = pd.read_csv(R + "fedgnn_rev.csv"); ge = pd.read_csv(R + "graph_eval.csv")
 cg = ge[(ge.protocol == "random_trans") & (ge.model == "gcn") & (ge.rs == 1.0) & (ge.ov == 0.5)]
-rr = [f"Centralised GCN (Table~\\ref{{tab:graph}}) & {pm(cg.ap)} \\\\"] if len(cg) else []
+rr = [f"Centralized GCN (Table~\\ref{{tab:graph}}) & {pm(cg.ap)} \\\\"] if len(cg) else []
 for lab, key in (("Federated GCN, clean", "clean"), ("Local-only GCN, 30 local steps", "local_only_30"), ("Local-only GCN, 150 local steps", "local_only_150"), ("Federated, one model-replacement client", "poisoned"), ("Federated, trimmed mean, same attack", "trimmed")):
     g = fg[fg.cond == key].sort_values("seed"); rr.append(f"{lab} & {pm(g.ap)} \\\\")
 w("tab_fedgnn.tex", "\\begin{tabular}{lc}\n\\toprule\nSystem & PR-AUC \\\\\n\\midrule\n" + "\n".join(rr) + "\n\\bottomrule\n\\end{tabular}\n")

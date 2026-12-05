@@ -31,7 +31,7 @@ lr 0.2 stays primary. Seeds 0 to 9 stay the main results. No model, aggregator o
 
 ## Deviation log (filled during the work)
 - No deviation from R3-A to R3-D. All runs reported. The raw-logit check was run before this lock and is disclosed as post hoc (manuscript Section V-A and V-H).
-- After the runs: verify_round3.py recomputes every new text number from the CSVs (0 failures). H1, H2, H3 of R3-D all held.
+- After the runs: the author's text-check script (not part of this release) recomputes every new text number from the CSVs (0 failures). H1, H2, H3 of R3-D all held.
 - Run C note: Multi-Krum is given the true b; b=3 is outside its formal regime (K >= 2b+3 = 9 > 8). Stated in the paper.
 
 ## Addendum 3b (5 Dec 2026, written BEFORE these extra runs and computations; prompted by cross-model red-team round 3)
@@ -40,10 +40,10 @@ lr 0.2 stays primary. Seeds 0 to 9 stay the main results. No model, aggregator o
 - r3_extra.py: no new training. Recomputes from the existing r3_*.csv files: paired 95% intervals and exact p-values for the contrasts quoted in the Supplement, Holm within the stated families, the ten Multi-Krum seed values at b=3, z=2, and the raw-logit retention on seeds 0 to 9.
 - Honest status of this lock: it is a written plan kept in the repository. It was not deposited or time-stamped outside the author's files before the runs, and its deviation log was filled in afterwards. The paper calls it "specified in advance", not "pre-registered".
 
-## Addendum 3c (5 Dec 2026, written BEFORE this run; prompted by cross-model red-team round 3, Gemini defect 5)
+## Addendum 3c (5 Dec 2026, written BEFORE this run; prompted by review round 3, defect 5)
 - Post hoc, not part of the locked H1 to H3. No new model, protocol or aggregator. Local CPU only, no API spend.
 - r3_trainonly_rel.py: re-runs the relational graph evaluation (graph_eval.py: 3 protocols x 5 cells x 5 models x seeds 0 to 9) with the declaration-level preprocessing fitted on TRAINING rows only: HS6 median per (client, HS6) from the client's training rows (fallback: the client's training median of declared unit value), and the pooled standardisation of value per kg and per unit from training rows. Splits, seeds, models, hyperparameters unchanged. Entity aggregates and edges keep the transductive/inductive behaviour of each protocol (unchanged by design).
 - Control check before the run: the same re-fit function applied with ALL rows must reproduce the original feature matrix (max abs difference reported).
 - Output results_rev/r3_trainonly_rel.csv. Comparison against results_rev/graph_eval.csv: mean paired change in PR-AUC and recall at 5%, and the largest single-seed change, per protocol x cell x model. Reported as is, whichever way it falls.
-- Addendum 3c outcome (5 Dec 2026): run as planned, 750 rows (3 protocols x 5 cells x 5 models x 10 seeds). Control check (all-rows refit vs original features): max abs difference 0.0. Deviation in execution only: the run was split over three processes (seeds 0-5, 6-7, 8-9; environment variables R3_OUT and R3_SEEDS) to save time; the first process was stopped after seed 5 and its few seed-6 rows (duplicates) are excluded in r3_trainonly_compare.py. Same code, same seeds, no change to design. verify_round3c.py: all PASS.
+- Addendum 3c outcome (5 Dec 2026): run as planned, 750 rows (3 protocols x 5 cells x 5 models x 10 seeds). Control check (all-rows refit vs original features): max abs difference 0.0. Deviation in execution only: the run was split over three processes (seeds 0-5, 6-7, 8-9; environment variables R3_OUT and R3_SEEDS) to save time; the first process was stopped after seed 5 and its few seed-6 rows (duplicates) are excluded in r3_trainonly_compare.py. Same code, same seeds, no change to design. The author's text-check script (not part of this release): all PASS.
 - Result: mean change in PR-AUC at most 0.0387 (Entity HGB, random split, rho 1, overlap 1), GCN at most 0.0167, largest single-seed change 0.168 (Entity HGB, inductive, rho 1, overlap 0.5); model ranking at rho 1, overlap 0.5 unchanged in all three protocols; unadjusted p of GCN minus Entity HGB (inductive) 0.077 -> 0.034. Main relational numbers in the paper are unchanged (they stay on all-rows preprocessing, disclosed).

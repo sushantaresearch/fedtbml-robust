@@ -159,6 +159,7 @@ GNN_CELLS = [(0.0, 0.5), (0.5, 0.5), (1.0, 0.5), (1.0, 0.0), (1.0, 1.0)]
 
 def sweep_gnn(seeds, cells=GNN_CELLS, epochs=150):
     path = os.path.join(RES, "gnn.csv"); keys = ["rs", "overlap", "seed"]
+    from gnn_ref import lr_baseline, train_gcn, _split_masks  # local import (torch only when needed); was missing
     fields = keys + ["lr_ap", "gnn_ap"]; done = _done(path, keys)
     for s in seeds:
         for rs, ov in cells:

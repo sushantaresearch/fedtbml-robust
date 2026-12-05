@@ -1,0 +1,26 @@
+{
+ "files": {
+  "r2_eval": {
+   "runs": 180,
+   "changed": 16,
+   "max_run_diff": 0.4184,
+   "max_cell_mean_diff": 0.0554
+  },
+  "r3_converged": {
+   "runs": 300,
+   "changed": 33,
+   "max_run_diff": 0.1467,
+   "max_cell_mean_diff": 0.041
+  },
+  "r10_logit_lr4": {
+   "runs": 40,
+   "changed": 4,
+   "max_run_diff": 0.0362,
+   "max_cell_mean_diff": 0.003
+  }
+ },
+ "runs": 520,
+ "changed": 53,
+ "max_run_diff": 0.4184,
+ "max_cell_mean_diff": 0.0554
+}
