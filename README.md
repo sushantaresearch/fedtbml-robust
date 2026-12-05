@@ -3,9 +3,9 @@
 A benchmark for Byzantine-robust federated trade-based money-laundering (TBML)
 screening under strategic poisoning: a synthetic trade-declaration generator with
 controllable relational structure, a poisoning suite (label flip, sign flip,
-model replacement, ALIE, and a corridor-targeted suppression attack), five
+model replacement, ALIE, and a commodity-targeted suppression attack), five
 aggregation rules, a differential-privacy accountant, and graph and
-entity-aggregate reference detectors.
+entity-aggregate reference systems.
 
 **Everything here runs on synthetic data.** Nothing is real customs or bank data,
 and results are risk-screening benchmarks, not evidence about real laundering. The
@@ -20,7 +20,7 @@ benchmark makes no claim of operational accuracy or of formal security guarantee
 | `dp_accountant.py` | (epsilon, delta) accounting for the Poisson-subsampled Gaussian mechanism via `dp-accounting` |
 | `gnn_ref.py` | Two-layer GCN reference system |
 | `phase1.py`, `benchmark.py`, `ci_report.py` | Original 10-seed sweeps, stress grid, CI reports |
-| `rev_run.py` | Absolute PR-AUC, recall and missed counts at a fixed 5% inspection budget; Multi-Krum assumed-attacker sensitivity; corridor-targeted poisoning; centralized and local-only baselines; prevalence x heterogeneity sensitivity |
+| `rev_run.py` | Absolute PR-AUC, recall and missed counts at a fixed 5% inspection budget; Multi-Krum assumed-attacker sensitivity; commodity-targeted poisoning; centralized and local-only baselines; prevalence x heterogeneity sensitivity |
 | `graph_eval.py`, `graph_ablation.py` | Random, ring-disjoint transductive, and inductive splits; graph-aware baselines; entity-count shortcut check |
 | `dp_check.py`, `dp_clip.py` | Sampler-versus-accountant check; clipping separated from noise |
 | `boost_scale.py` | When one malicious client breaks each aggregator, as a function of attack scale |
@@ -30,6 +30,7 @@ benchmark makes no claim of operational accuracy or of formal security guarantee
 | `r9_run.py`, `r9_numbers.py`, `r9_tables.py` | Target set chosen from training rows only, federated GCN at a matched step budget, network scored on raw logits (`DESIGN_LOCK_round9.md`) |
 | `r10_logit_lr4.py` | Raw-logit PR-AUC under model replacement at the tuned learning rate (`DESIGN_LOCK_round10.md`) |
 | `r13_run.py`, `r13_tests.py`, `r13_tables.py` | ALIE with client-specific noise; Wilcoxon and raw-logit paired tests (`DESIGN_LOCK_round13.md`) |
+| `r15_run.py`, `r15_tests.py`, `r15_tables.py`, `r15_checks.py` | ALIE with client-specific noise on the fresh seeds 10 to 29 (`DESIGN_LOCK_round15.md`); facts quoted in the round-15 text |
 | `r13_platform.py`, `compare_wincheck.py` | Rate-4.0 runs on two platforms; comparison of every result file with a full re-run in another folder |
 | `r4_tables.py` | Summary numbers of the network check and the timed re-run |
 | `redraw_figs_r12.py` | Draws the four figures of the paper (writes `manuscript_rev/results/`) |
@@ -65,6 +66,7 @@ python r9_run.py narrow && python r9_run.py gnn && python r9_run.py logit && pyt
 python r10_logit_lr4.py                     # raw-logit check at the tuned rate (DESIGN_LOCK_round10.md)
 python r13_run.py && python r13_tests.py && python r13_tables.py   # client-specific ALIE noise; Wilcoxon and raw-logit tests (DESIGN_LOCK_round13.md)
 python r13_platform.py && python r4_tables.py   # rate-4.0 runs on two platforms; round 4 summary numbers
+python r15_run.py && python r15_tests.py && python r15_tables.py && python r15_checks.py   # client-specific ALIE noise on seeds 10-29 (DESIGN_LOCK_round15.md)
 python round2_report.py && python r2_table.py
 python build_assets.py && python build_assets2.py && python build_assets3.py   # tables, numbers, figures
 python round2b_tables.py && python round3_tables.py   # run after build_assets3.py (round2b_tables.py reads a table it writes)
@@ -92,12 +94,14 @@ v1.1.2 adds a tuned-learning-rate sensitivity run and a norm-bounding baseline (
 - Robustness depends on the attack: no aggregator wins everywhere. Under the adaptive
   ALIE attack, Multi-Krum has the lowest absolute PR-AUC even though its retention
   looks good, because it pays a clean-accuracy cost. Its gap from the other aggregators
-  is significant only when the malicious clients send identical vectors; with
-  client-specific noise the ordering remains only as a point estimate (`r13_run.py`).
+  narrows as the malicious updates are made to differ (client-specific noise,
+  `r13_run.py` and `r15_run.py`): on the fresh seeds 10 to 29 it stays significant with
+  moderate noise and becomes borderline with stronger noise.
 - A single malicious client destroys FedAvg only once its update is scaled
   sufficiently (see `boost_scale.py`).
-- The collapse of minority-class screening under DP-SGD at this class imbalance is
-  driven by clipping-induced loss of step size, not by privacy noise (see `dp_clip.py`).
+- The collapse of minority-class screening under DP-SGD at this class imbalance is,
+  in a post-hoc diagnostic, associated largely with clipping and a reduced effective
+  step size rather than with privacy noise (see `dp_clip.py` and `dp_lr_control.py`).
   A post-hoc diagnostic (`dp_lr_control.py`, `dp_lr_noise.py`) shows that scaling the
   local learning rate by 32 at C=1 restores PR-AUC to 0.968, also at epsilon about 2.01.
 - Boosted trees on entity-level aggregates match or beat the GCN, so the results
@@ -134,4 +138,6 @@ Cite via `CITATION.cff`.
 
 v1.1.7 (version DOI 10.5281/zenodo.24856021; all versions 10.5281/zenodo.20555008) replaces the results of the federated network check and the timed re-run (`results_rev/r4_mlp.csv`, `results_rev/r4_timing.csv`) with the same code run in the pinned environment on the author's laptop (Python 3.12.10, NumPy 2.4.4). The earlier Linux runs (Python 3.10.12, NumPy 2.2.6) are kept as `results_rev/r4_mlp_linuxvm.csv` and `results_rev/r4_timing_linuxvm.csv`. Across the two machines the linear model and the network at local rate 0.2 give identical results (maximum PR-AUC difference 0); the network at rate 2.0 does not (122 of 150 runs differ), so its values are not reproducible across platforms. `build_assets4.py` now also writes this comparison. The deviation is logged in `DESIGN_LOCK_round4.md`. The v1.1.6 sentence above about the first runs applies to the Linux files only.
 
-v1.1.8 (version DOI 10.5281/zenodo.24862541; all versions 10.5281/zenodo.20555008) adds the scripts, plans and results of the later checks: the paired selectivity contrast (`r6_selectivity.py`), the target set chosen from training rows only, the federated GCN at a matched step budget and the network scored on raw logits (`r9_*.py`), the raw-logit check at the tuned rate (`r10_logit_lr4.py`), ALIE with client-specific noise and the Wilcoxon and raw-logit paired tests (`r13_*.py`), and the figure script (`redraw_figs_r12.py`). The plans are `DESIGN_LOCK_round6.md` (post hoc), `DESIGN_LOCK_round9.md`, `DESIGN_LOCK_round10.md` and `DESIGN_LOCK_round13.md`. The rate-4.0 rows of `results_rev/r2_eval.csv` and `results_rev/r3_converged.csv`, and `results_rev/r10_logit_lr4.csv`, are now the same code run in the pinned environment on the author's laptop; the first runs, made on a Linux test machine (Python 3.10.12, NumPy 2.2.6), are kept as `*_linuxvm.csv`, and `r13_platform.py` compares them (53 of 520 rate-4.0 runs changed). In a full re-run of the experiment scripts on the laptop in a separate folder (`compare_wincheck.py`), every other compared result file matched exactly (wall-clock times aside; stored weight norms in `results_rev/r3_logit_check.csv` to within 3e-14), except the GCN and SGC values of the relational train-only check (`results_rev/r3_trainonly_rel_b.csv` and `results_rev/r3_trainonly_rel_c.csv`; at most 0.0018 PR-AUC in 24 of 750 runs; the stored files are kept) and the phase-1 files `results/dp.csv`, `results/gnn.csv` and `results/fedgnn.csv`, which no reported value uses. `phase1.py` gets an import that its GCN sweep needed; `r2_table.py` and `round2b_tables.py` change only a table header and one spelling. No model code changes. The Zenodo record of this version also holds the frozen data files (`relational_cells.csv.gz`, `tabular_frontier.csv.gz`, `relational_graph_rs1_ov0p5_seed0.npz`) and `manifest.json`.
+v1.1.8 (GitHub tag only; it has no Zenodo record) adds the scripts, plans and results of the later checks: the paired selectivity contrast (`r6_selectivity.py`), the target set chosen from training rows only, the federated GCN at a matched step budget and the network scored on raw logits (`r9_*.py`), the raw-logit check at the tuned rate (`r10_logit_lr4.py`), ALIE with client-specific noise and the Wilcoxon and raw-logit paired tests (`r13_*.py`), and the figure script (`redraw_figs_r12.py`). The plans are `DESIGN_LOCK_round6.md` (post hoc), `DESIGN_LOCK_round9.md`, `DESIGN_LOCK_round10.md` and `DESIGN_LOCK_round13.md`. The rate-4.0 rows of `results_rev/r2_eval.csv` and `results_rev/r3_converged.csv`, and `results_rev/r10_logit_lr4.csv`, are now the same code run in the pinned environment on the author's laptop; the first runs, made on a Linux test machine (Python 3.10.12, NumPy 2.2.6), are kept as `*_linuxvm.csv`, and `r13_platform.py` compares them (53 of 520 rate-4.0 runs changed). In a full re-run of the experiment scripts on the laptop in a separate folder (`compare_wincheck.py`), every other compared result file matched exactly (wall-clock times aside; stored weight norms in `results_rev/r3_logit_check.csv` to within 3e-14), except the GCN and SGC values of the relational train-only check (`results_rev/r3_trainonly_rel_b.csv` and `results_rev/r3_trainonly_rel_c.csv`; at most 0.0018 PR-AUC in 24 of 750 runs; the stored files are kept) and the phase-1 files `results/dp.csv`, `results/gnn.csv` and `results/fedgnn.csv`, which no reported value uses. `phase1.py` gets an import that its GCN sweep needed; `r2_table.py` and `round2b_tables.py` change only a table header and one spelling. No model code changes.
+
+v1.1.9 (version DOI 10.5281/zenodo.24862541; all versions 10.5281/zenodo.20555008) is the first Zenodo version after v1.1.7 and includes everything in v1.1.8. It adds ALIE with client-specific noise on the fresh seeds 10 to 29 (`r15_run.py`, `r15_tests.py`, `r15_tables.py`; plan `DESIGN_LOCK_round15.md`, written before the run; results `results_rev/r15_*`) and `r15_checks.py`, which prints further facts quoted in the text. In `redraw_figs_r12.py` the noise-free tick of the DP figure now reads epsilon = infinity. No model code changes. The Zenodo record of this version also holds the frozen data files (`relational_cells.csv.gz`, `tabular_frontier.csv.gz`, `relational_graph_rs1_ov0p5_seed0.npz`) and `manifest.json`.

@@ -1,0 +1,137 @@
+{
+ "sanity_tau0_maxabsdiff_vs_r3_replication": 0.0,
+ "n_runs": 300,
+ "seeds": [
+  10,
+  29
+ ],
+ "tau0.0": {
+  "lowest": "krum",
+  "means": {
+   "fedavg": 0.5908,
+   "trimmed": 0.5716,
+   "krum": 0.4331,
+   "median": 0.5299,
+   "geomed": 0.5251
+  },
+  "krum_rounds_mal_any": 148,
+  "krum_rounds": 160,
+  "krum_rounds_mal2": 89,
+  "krum_contrasts": {
+   "fedavg-krum": {
+    "mean_diff": 0.1577,
+    "p_t": 0.0,
+    "holm_t": 0.0,
+    "p_w": 0.0,
+    "holm_w": 0.0
+   },
+   "trimmed-krum": {
+    "mean_diff": 0.1385,
+    "p_t": 0.0,
+    "holm_t": 0.0001,
+    "p_w": 0.0,
+    "holm_w": 0.0
+   },
+   "krum-median": {
+    "mean_diff": -0.0969,
+    "p_t": 0.0003,
+    "holm_t": 0.0006,
+    "p_w": 0.0,
+    "holm_w": 0.0001
+   },
+   "krum-geomed": {
+    "mean_diff": -0.092,
+    "p_t": 0.0,
+    "holm_t": 0.0002,
+    "p_w": 0.0,
+    "holm_w": 0.0
+   }
+  }
+ },
+ "tau0.5": {
+  "lowest": "krum",
+  "means": {
+   "fedavg": 0.5914,
+   "trimmed": 0.5774,
+   "krum": 0.4658,
+   "median": 0.5554,
+   "geomed": 0.547
+  },
+  "krum_rounds_mal_any": 117,
+  "krum_rounds": 160,
+  "krum_rounds_mal2": 17,
+  "krum_contrasts": {
+   "fedavg-krum": {
+    "mean_diff": 0.1257,
+    "p_t": 0.0,
+    "holm_t": 0.0002,
+    "p_w": 0.0,
+    "holm_w": 0.0
+   },
+   "trimmed-krum": {
+    "mean_diff": 0.1116,
+    "p_t": 0.0001,
+    "holm_t": 0.0004,
+    "p_w": 0.0,
+    "holm_w": 0.0
+   },
+   "krum-median": {
+    "mean_diff": -0.0897,
+    "p_t": 0.0004,
+    "holm_t": 0.0013,
+    "p_w": 0.0,
+    "holm_w": 0.0003
+   },
+   "krum-geomed": {
+    "mean_diff": -0.0812,
+    "p_t": 0.0001,
+    "holm_t": 0.0007,
+    "p_w": 0.0,
+    "holm_w": 0.0
+   }
+  }
+ },
+ "tau1.0": {
+  "lowest": "krum",
+  "means": {
+   "fedavg": 0.5919,
+   "trimmed": 0.5885,
+   "krum": 0.5296,
+   "median": 0.5823,
+   "geomed": 0.572
+  },
+  "krum_rounds_mal_any": 31,
+  "krum_rounds": 160,
+  "krum_rounds_mal2": 1,
+  "krum_contrasts": {
+   "fedavg-krum": {
+    "mean_diff": 0.0623,
+    "p_t": 0.0052,
+    "holm_t": 0.052,
+    "p_w": 0.0049,
+    "holm_w": 0.0486
+   },
+   "trimmed-krum": {
+    "mean_diff": 0.0589,
+    "p_t": 0.0068,
+    "holm_t": 0.0551,
+    "p_w": 0.0056,
+    "holm_w": 0.0502
+   },
+   "krum-median": {
+    "mean_diff": -0.0527,
+    "p_t": 0.0093,
+    "holm_t": 0.0633,
+    "p_w": 0.0056,
+    "holm_w": 0.0502
+   },
+   "krum-geomed": {
+    "mean_diff": -0.0425,
+    "p_t": 0.0135,
+    "holm_t": 0.0676,
+    "p_w": 0.0094,
+    "holm_w": 0.0511
+   }
+  }
+ }
+}

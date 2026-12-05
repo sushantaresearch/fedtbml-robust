@@ -67,7 +67,7 @@ for Cc in CL:
     mm = [mean_ci(dc[(dc["clip"] == Cc) & (dc["sigma"] == s)].ap.values) for s in SIG]
     mk, ls, col = sty[Cc]; ax.errorbar(xs, [m[0] for m in mm], yerr=[m[1] for m in mm], marker=mk, ls=ls, color=col, capsize=1.5, elinewidth=0.7, lw=1.1, ms=3.5, label=f"$C={Cc:g}$")
 ax.axhline(nodp, color="k", lw=0.6, ls=(0, (5, 3)), label=f"no DP ({nodp:.3f})")
-ax.set_xticks(xs); ax.set_xticklabels(["no noise\n(non-private)"] + [f"$\\varepsilon\\approx${EPS[s]:.2f}" for s in SIG[1:]])
+ax.set_xticks(xs); ax.set_xticklabels(["no noise\n($\\varepsilon=\\infty$)"] + [f"$\\varepsilon\\approx${EPS[s]:.2f}" for s in SIG[1:]])
 ax.set_ylabel("PR-AUC (clean FedAvg)"); ax.set_xlabel("Noise condition and per-run $\\varepsilon$")
 ax.set_ylim(0, 1.05); ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8]); ax.legend(ncol=3, frameon=False, loc="upper center", columnspacing=1.2)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "fig_dp.pdf")); plt.close(fig)
