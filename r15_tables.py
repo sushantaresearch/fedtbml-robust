@@ -20,8 +20,9 @@ def fp(p):
 
 
 def fr(x):  # round 17: smallest to largest Holm p of the four Multi-Krum contrasts
-    lo, hi = x.min(), x.max()
-    return fp(hi) if (hi < 0.001 or fp(lo) == fp(hi)) else f"{fp(lo)}--{fp(hi)}"
+    lo, hi = x.min(), x.max()  # round 18: a value from 0.001 to 0.01 gets four decimals (0.0013, not 0.001)
+    f = lambda p: f"{p:.4f}" if 0.001 <= p < 0.01 else fp(p)
+    return f(hi) if (hi < 0.001 or f(lo) == f(hi)) else f"{f(lo)}--{f(hi)}"
 
 
 def fp4(p):  # round 17: four decimals in the detail table, so values near 0.05 are not shown as 0.050
