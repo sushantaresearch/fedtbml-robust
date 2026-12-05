@@ -1,0 +1,12 @@
+CONTROL max abs feature difference (all-rows refit vs original): 0.0
+trainonly seed 8 rs 0.0 ov 0.5
+trainonly seed 8 rs 0.5 ov 0.5
+trainonly seed 8 rs 1.0 ov 0.5
+trainonly seed 8 rs 1.0 ov 0.0
+trainonly seed 8 rs 1.0 ov 1.0
+trainonly seed 9 rs 0.0 ov 0.5
+trainonly seed 9 rs 0.5 ov 0.5
+trainonly seed 9 rs 1.0 ov 0.5
+trainonly seed 9 rs 1.0 ov 0.0
+trainonly seed 9 rs 1.0 ov 1.0
+TRAINONLY DONE
